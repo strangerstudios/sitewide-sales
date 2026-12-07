@@ -533,17 +533,24 @@ class SWSales_Module_WC {
 
 		$sale_start_date = $sitewide_sale->get_start_date('Y-m-d H:i:s');
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
-		$conversion_count = $wpdb->get_var( "
-			SELECT COUNT(*)
-			FROM {$wpdb->prefix}posts as p
-			INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON p.ID = wcoi.order_id
-			WHERE p.post_type = 'shop_order'
-			AND p.post_status IN ('wc-processing','wc-completed')
-			AND p.post_date >= '{$sale_start_date}'
-			AND p.post_date <= '{$sale_end_date}'
-			AND upper(wcoi.order_item_name) = upper('{$coupon_code}')
-			AND wcoi.order_item_type = 'coupon'
-		" );
+		$conversion_count = $wpdb->get_var(
+			$wpdb->prepare(
+				"
+				SELECT COUNT(*)
+				FROM {$wpdb->prefix}posts as p
+				INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON p.ID = wcoi.order_id
+				WHERE p.post_type = 'shop_order'
+				AND p.post_status IN ('wc-processing','wc-completed')
+				AND p.post_date >= %s
+				AND p.post_date <= %s
+				AND upper(wcoi.order_item_name) = upper(%s)
+				AND wcoi.order_item_type = 'coupon'
+				",
+				$sale_start_date,
+				$sale_end_date,
+				$coupon_code
+			)
+		);
 
 		return strval( $conversion_count );
 	}
@@ -569,19 +576,26 @@ class SWSales_Module_WC {
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
 		$coupon_id   = $sitewide_sale->get_meta_value( 'swsales_wc_coupon_id', null );
 		$coupon_code = wc_get_coupon_code_by_id( $coupon_id );
-		$sale_revenue = $wpdb->get_var( "
-			SELECT DISTINCT SUM(pm.meta_value)
-			FROM {$wpdb->prefix}posts as p
-			INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON p.ID = wcoi.order_id
-			INNER JOIN {$wpdb->prefix}postmeta as pm ON p.ID = pm.post_id
-			WHERE p.post_type = 'shop_order'
-			AND p.post_status IN ('wc-processing','wc-completed')
-			AND p.post_date >= '{$sale_start_date}'
-			AND p.post_date <= '{$sale_end_date}'
-			AND upper(wcoi.order_item_name) = upper('{$coupon_code}')
-			AND wcoi.order_item_type = 'coupon'
-			AND pm.meta_key = '_order_total'
-		" );
+		$sale_revenue = $wpdb->get_var(
+			$wpdb->prepare(
+				"
+				SELECT DISTINCT SUM(pm.meta_value)
+				FROM {$wpdb->prefix}posts as p
+				INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON p.ID = wcoi.order_id
+				INNER JOIN {$wpdb->prefix}postmeta as pm ON p.ID = pm.post_id
+				WHERE p.post_type = 'shop_order'
+				AND p.post_status IN ('wc-processing','wc-completed')
+				AND p.post_date >= %s
+				AND p.post_date <= %s
+				AND upper(wcoi.order_item_name) = upper(%s)
+				AND wcoi.order_item_type = 'coupon'
+				AND pm.meta_key = '_order_total'
+				",
+				$sale_start_date,
+				$sale_end_date,
+				$coupon_code
+			)
+		);
 		return $format_price ? wp_strip_all_tags( wc_price( $sale_revenue ) ) : $sale_revenue;
 	}
 
