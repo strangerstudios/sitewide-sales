@@ -111,7 +111,7 @@ class SWSales_Module_PMPro {
 				// Query the database for the latest discount codes.
 				$code_limit = apply_filters( 'swsales_pmpro_discount_code_limit', 5000 );
 				$code_limit = intval( $code_limit );
-				$codes = $wpdb->get_results( $wpdb->prepare(
+				$codes = $wpdb->get_results( $wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer.
 					"SELECT *
 					 FROM $wpdb->pmpro_discount_codes
 					 ORDER BY id DESC
@@ -276,7 +276,7 @@ class SWSales_Module_PMPro {
 		$swsales_migration_notice_shown = true;
 
 		// Is this a SWSales page?
-		if ( empty( $_REQUEST['post_type'] ) || $_REQUEST['post_type'] !== 'sitewide_sale' ) {
+		if ( empty( $_REQUEST['post_type'] ) || $_REQUEST['post_type'] !== 'sitewide_sale' ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the current admin screen.
 			return;
 		}
 
@@ -285,15 +285,15 @@ class SWSales_Module_PMPro {
 			return;
 		}
 
-		if ( ! empty( $_REQUEST['swsales_pmpro_migrated_sales'] ) ) {
+		if ( ! empty( $_REQUEST['swsales_pmpro_migrated_sales'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag used to show a success notice.
 			?>
 			<div class="notice notice-success notice-large inline">
 					<p>
 						<?php echo esc_html( 
 						sprintf( 
 							/* translators: %d Number of Sitewide Sales migrated. */
-							_n( 'Successfully migrated %d Sitewide Sale from the Sitewide Sales Add On for Paid Memberships Pro.', 'Successfully migrated %d Sitewide Sales from the Sitewide Sales Add On for Paid Memberships Pro.', intval($_REQUEST['swsales_pmpro_migrated_sales']), 'sitewide-sales' ), 
-							$_REQUEST['swsales_pmpro_migrated_sales'] 
+							_n( 'Successfully migrated %d Sitewide Sale from the Sitewide Sales Add On for Paid Memberships Pro.', 'Successfully migrated %d Sitewide Sales from the Sitewide Sales Add On for Paid Memberships Pro.', intval($_REQUEST['swsales_pmpro_migrated_sales']), 'sitewide-sales' ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag used to show a success notice.
+							intval( $_REQUEST['swsales_pmpro_migrated_sales'] ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag used to show a success notice.
 							)
 					 	); ?>
 					</p>
@@ -305,7 +305,7 @@ class SWSales_Module_PMPro {
 		$swsales_migration_notice_dismissed = get_option( 'swsales_pmpro_migration_notice_dismissed', 0 );
 		if ( $swsales_migration_notice_dismissed ) {
 			return;
-		} elseif ( ! empty($_REQUEST['swsales_pmpro_migration_notice_dismissed'] ) && current_user_can( 'manage_options' ) ) {
+		} elseif ( ! empty($_REQUEST['swsales_pmpro_migration_notice_dismissed'] ) && current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only dismisses an admin notice; gated by the manage_options check on this line.
 			update_option('swswsales_pmpro_migration_notice_dismissed_nag_paused', 1, 'no');
 			return;
 		}
@@ -315,7 +315,7 @@ class SWSales_Module_PMPro {
 			FROM $wpdb->posts
 			WHERE post_type = 'pmpro_sitewide_sale'
 		";
-		if ( empty( $wpdb->get_var( $sql ) ) ) {
+		if ( empty( $wpdb->get_var( $sql ) ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Static query with no variable input.
 			return;
 		}
 
@@ -326,10 +326,10 @@ class SWSales_Module_PMPro {
 				<p><?php esc_html_e( 'We have detected data from the Sitewide Sales Add On for Paid Memberships Pro. You can migrate this data into the new Sitewide Sales plugin and maintain access to previous sales, settings, and reports. The database migration process will attempt to run in a single process, so please be patient.', 'sitewide-sales' ); ?>
 				</p>
 				<p class="submit">
-					<a href="<?php echo esc_url( wp_nonce_url( $_SERVER['REQUEST_URI'], 'swsales_pmpro_migrate', 'swsales_pmpro_migrate' ) ); ?>" class="button-primary">
+					<a href="<?php echo esc_url( wp_nonce_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', 'swsales_pmpro_migrate', 'swsales_pmpro_migrate' ) ); ?>" class="button-primary">
 						<?php esc_html_e( 'Migrate PMPro Sitewide Sales Data', 'sitewide-sales' ); ?>
 					</a>
-					<a href="<?php echo esc_url( add_query_arg( 'swsales_pmpro_migration_notice_dismissed', '1', $_SERVER['REQUEST_URI'] ) );?>" class="button-secondary">
+					<a href="<?php echo esc_url( add_query_arg( 'swsales_pmpro_migration_notice_dismissed', '1', isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ) );?>" class="button-secondary">
 						<?php esc_html_e( 'Dismiss This Notice', 'sitewide-sales' ); ?>
 					</a>
 				</p>
@@ -350,12 +350,13 @@ class SWSales_Module_PMPro {
 		";
 		
 		// Show the migration info. (Note: Same text is in a notice above.)
-		if ( ! empty( $wpdb->get_var( $sql ) ) && current_user_can( 'manage_options' ) ) { ?>
+		if ( ! empty( $wpdb->get_var( $sql ) ) && current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Static query with no variable input.
+			?>
 			<h3><?php esc_html_e( 'Migrate Your Previous Sales Data', 'sitewide-sales' ); ?></h3>
 			<p><?php esc_html_e( 'We have detected data from the Sitewide Sales Add On for Paid Memberships Pro. You can migrate this data into the new Sitewide Sales plugin and maintain access to previous sales, settings, and reports. The database migration process will attempt to run in a single process, so please be patient.', 'sitewide-sales' ); ?>
 			</p>
 			<p>
-				<a href="<?php echo esc_url( wp_nonce_url( $_SERVER['REQUEST_URI'], 'swsales_pmpro_migrate', 'swsales_pmpro_migrate' ) ); ?>">
+				<a href="<?php echo esc_url( wp_nonce_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', 'swsales_pmpro_migrate', 'swsales_pmpro_migrate' ) ); ?>">
 					<?php esc_html_e( 'Migrate PMPro Sitewide Sales Data &raquo;', 'sitewide-sales' ); ?>
 				</a>
 			</p>
@@ -386,6 +387,7 @@ class SWSales_Module_PMPro {
 		check_admin_referer( 'swsales_pmpro_migrate', 'swsales_pmpro_migrate' );
 
 		// Perform migration from PMPro SWS.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Static query; one-time migration that must read current data.
 		$pmpro_sws_sale_ids = $wpdb->get_results( "SELECT id
 			FROM $wpdb->posts
 			WHERE post_type = 'pmpro_sitewide_sale'
@@ -460,18 +462,20 @@ class SWSales_Module_PMPro {
 			// Update shortcodes in landing page post content and landing page template.
 			$landing_page_post_id = get_post_meta( $pmpro_sws_sale_id, 'swsales_landing_page_post_id', true );
 			if ( ! empty( $landing_page_post_id ) ) {
-				$wpdb->get_results( "UPDATE $wpdb->posts
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time migration; a bulk REPLACE in post_content has no WordPress API equivalent.
+				$wpdb->get_results( $wpdb->prepare( "UPDATE $wpdb->posts
 					SET post_content = REPLACE(post_content, '[pmpro_sws', '[sitewide_sales')
-					WHERE ID = $landing_page_post_id
-				" );
+					WHERE ID = %d
+				", $landing_page_post_id ) );
 				update_post_meta( $landing_page_post_id, '_wp_page_template', 'swsales-page-template.php' );
 			}
 
 			// Change post type.
-			$wpdb->get_results( "UPDATE $wpdb->posts
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time migration of legacy PMPro Sitewide Sales posts.
+			$wpdb->get_results( $wpdb->prepare( "UPDATE $wpdb->posts
 				SET post_type = 'sitewide_sale'
-				WHERE ID = $pmpro_sws_sale_id
-			" );
+				WHERE ID = %d
+			", $pmpro_sws_sale_id ) );
 
 		}
 		// After all CPTs are converted, clean up and deactivate PMPro SWS.
@@ -480,7 +484,7 @@ class SWSales_Module_PMPro {
 		deactivate_plugins( '/pmpro-sitewide-sales-master/pmpro-sitewide-sales.php' );
 		deactivate_plugins( '/pmpro-sitewide-sales-dev/pmpro-sitewide-sales.php' );
 		
-		wp_redirect( admin_url( '/edit.php?post_type=sitewide_sale&swsales_pmpro_migrated_sales=' . count( $pmpro_sws_sale_ids ) ) );
+		wp_safe_redirect( admin_url( '/edit.php?post_type=sitewide_sale&swsales_pmpro_migrated_sales=' . count( $pmpro_sws_sale_ids ) ) );
 		exit;
 	}
 
@@ -491,6 +495,7 @@ class SWSales_Module_PMPro {
 	 * @param WP_Post $post object of the sitewide sale being edited.
 	 */
 	public static function save_metaboxes( $post_id, $post ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Runs on the swsales_save_metaboxes action, after SWSales_MetaBoxes::save_swsales_metaboxes() verifies the nonce and edit_post capability.
 		if ( isset( $_POST['swsales_pmpro_discount_code_id'] ) ) {
 			update_post_meta( $post_id, 'swsales_pmpro_discount_code_id', intval( $_POST['swsales_pmpro_discount_code_id'] ) );
 		}
@@ -504,6 +509,7 @@ class SWSales_Module_PMPro {
 		} else {
 			update_post_meta( $post_id, 'swsales_pmpro_hide_for_levels', wp_json_encode( array() ) );
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -561,7 +567,7 @@ class SWSales_Module_PMPro {
 		if ( $sitewide_sale->get_sale_type() === 'pmpro' ) {
 			$discount_code_id = $sitewide_sale->swsales_pmpro_discount_code_id;
 			if ( ! empty( $discount_code_id ) ) {
-				$coupon = $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id=%d LIMIT 1", $discount_code_id ) );
+				$coupon = $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id=%d LIMIT 1", $discount_code_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer.
 			}
 		}
 		return $coupon;
@@ -576,7 +582,7 @@ class SWSales_Module_PMPro {
 		if ( ! function_exists( 'pmpro_getDiscountCode' ) ) {
 			exit;
 		}
-		$sitewide_sale_id = intval( $_REQUEST['swsales_pmpro_id'] );
+		$sitewide_sale_id = isset( $_REQUEST['swsales_pmpro_id'] ) ? intval( $_REQUEST['swsales_pmpro_id'] ) : 0;
 		if ( empty( $sitewide_sale_id ) ) {
 			echo json_encode(
 				array(
@@ -602,13 +608,13 @@ class SWSales_Module_PMPro {
 			);
 			exit;
 		}
-		$wpdb->insert(
+		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Inserts into the PMPro discount codes table, which has no WordPress API.
 			$wpdb->pmpro_discount_codes,
 			array(
 				'id'      => 0,
 				'code'    => pmpro_getDiscountCode(),
-				'starts'  => sanitize_text_field( $_REQUEST['swsales_start'] ),
-				'expires' => sanitize_text_field( $_REQUEST['swsales_end'] ),
+				'starts'  => isset( $_REQUEST['swsales_start'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['swsales_start'] ) ) : '',
+				'expires' => isset( $_REQUEST['swsales_end'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['swsales_end'] ) ) : '',
 				'uses'    => 0,
 			),
 			array(
@@ -625,7 +631,7 @@ class SWSales_Module_PMPro {
 				'error'  => esc_html__( 'Error inserting discount code. Try doing it manually.', 'sitewide-sales' ),
 			);
 		} else {
-			$discount_code = $wpdb->get_row( "SELECT * FROM $wpdb->pmpro_discount_codes WHERE id = '" . intval( $wpdb->insert_id ) . "' LIMIT 1" );
+			$discount_code = $wpdb->get_row( "SELECT * FROM $wpdb->pmpro_discount_codes WHERE id = '" . intval( $wpdb->insert_id ) . "' LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer; the ID is cast with intval().
 			$r             = array(
 				'status' => 'success',
 				'code'   => $discount_code,
@@ -674,7 +680,7 @@ class SWSales_Module_PMPro {
 				$discount_code_id = $sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id' );
 				// Get first level that uses this code.
 				if ( ! empty( $discount_code_id ) ) {
-					$first_code_level_id = $wpdb->get_var( "SELECT level_id FROM $wpdb->pmpro_discount_codes_levels WHERE code_id = '" . esc_sql( $discount_code_id ) . "' ORDER BY level_id LIMIT 1" );
+					$first_code_level_id = $wpdb->get_var( "SELECT level_id FROM $wpdb->pmpro_discount_codes_levels WHERE code_id = '" . esc_sql( $discount_code_id ) . "' ORDER BY level_id LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer; the ID is escaped with esc_sql() inside quotes.
 					if ( ! empty( $first_code_level_id ) ) {
 						$level_id = $first_code_level_id;
 					}
@@ -749,7 +755,7 @@ class SWSales_Module_PMPro {
 				// If this post has a sale without a default level set, choose a level that the sale applies to and show that.
 				$discount_code_id = $sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id' );
 				if ( ! empty( $discount_code_id ) ) {
-					$first_code_level_id = $wpdb->get_var( "SELECT level_id FROM $wpdb->pmpro_discount_codes_levels WHERE code_id = '" . esc_sql( $discount_code_id ) . "' ORDER BY level_id LIMIT 1" );
+					$first_code_level_id = $wpdb->get_var( "SELECT level_id FROM $wpdb->pmpro_discount_codes_levels WHERE code_id = '" . esc_sql( $discount_code_id ) . "' ORDER BY level_id LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer; the ID is escaped with esc_sql() inside quotes.
 					if ( ! empty( $first_code_level_id ) ) {
 						return (int)$first_code_level_id;
 					}
@@ -769,7 +775,7 @@ class SWSales_Module_PMPro {
 			// If the active sale does not have a default level set, choose a level that the sale applies to and show that.
 			$discount_code_id = $sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id' );
 			if ( ! empty( $discount_code_id ) ) {
-				$first_code_level_id = $wpdb->get_var( "SELECT level_id FROM $wpdb->pmpro_discount_codes_levels WHERE code_id = '" . esc_sql( $discount_code_id ) . "' ORDER BY level_id LIMIT 1" );
+				$first_code_level_id = $wpdb->get_var( "SELECT level_id FROM $wpdb->pmpro_discount_codes_levels WHERE code_id = '" . esc_sql( $discount_code_id ) . "' ORDER BY level_id LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer; the ID is escaped with esc_sql() inside quotes.
 				if ( ! empty( $first_code_level_id ) ) {
 					return (int)$first_code_level_id;
 				}
@@ -796,7 +802,7 @@ class SWSales_Module_PMPro {
 				// If this post has a sale with a discount code set, use it.
 				$discount_code_id = $sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id' );
 				if ( ! empty( $discount_code_id ) ) {
-					$sale_discount_code = $wpdb->get_var( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id = '" . esc_sql( $discount_code_id ) . "' LIMIT 1" );
+					$sale_discount_code = $wpdb->get_var( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id = '" . esc_sql( $discount_code_id ) . "' LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer; the ID is escaped with esc_sql() inside quotes.
 					if ( ! empty( $sale_discount_code ) && pmpro_checkDiscountCode( $sale_discount_code, $level_id ) ) {
 						return $sale_discount_code;
 					}
@@ -810,7 +816,7 @@ class SWSales_Module_PMPro {
 			// If the active sale has a discount code set, use it.
 			$discount_code_id = $sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id' );
 			if ( ! empty( $discount_code_id ) ) {
-				$sale_discount_code = $wpdb->get_var( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id = '" . esc_sql( $discount_code_id ) . "' LIMIT 1" );
+				$sale_discount_code = $wpdb->get_var( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id = '" . esc_sql( $discount_code_id ) . "' LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer; the ID is escaped with esc_sql() inside quotes.
 				if ( ! empty( $sale_discount_code ) && pmpro_checkDiscountCode( $sale_discount_code, $level_id ) ) {
 					return $sale_discount_code;
 				}
@@ -846,16 +852,16 @@ class SWSales_Module_PMPro {
 		}
 
 		// Choose a default level if none specified.
-		if ( empty( $_REQUEST['level'] ) ) {
+		if ( empty( $_REQUEST['level'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; picks the default level shown on the landing page.
 			$_REQUEST['level'] = self::get_default_level( $queried_object->ID );
 		}
 		
 		// Set the discount code if none specified.		
-		if ( empty( $_REQUEST['discount_code'] ) ) {
+		if ( empty( $_REQUEST['discount_code'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; only checks whether a discount code was already passed.
 			$sitewide_sale = classes\SWSales_Sitewide_Sale::get_sitewide_sale_for_landing_page( $queried_object->ID );
 			if ( $sitewide_sale->is_running() ) {
 				$discount_code_id = $sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id' );			
-				$discount_code    = $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id=%d LIMIT 1", $discount_code_id ) );
+				$discount_code    = $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id=%d LIMIT 1", $discount_code_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer.
 
 				/**
 				 * Filters the discount code that is automatically applied on a Sitewide Sale's landing page.
@@ -868,7 +874,7 @@ class SWSales_Module_PMPro {
 				 * @param SWSales_Sitewide_Sale for the current landing page.
 				 */
 				$discount_code = apply_filters( 'swsales_pmpro_landing_page_default_discount_code', $discount_code, $sitewide_sale );
-				if ( pmpro_checkDiscountCode( $discount_code, $_REQUEST['level'] ) ) {
+				if ( pmpro_checkDiscountCode( $discount_code, $_REQUEST['level'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only; pmpro_checkDiscountCode() casts the level ID with intval().
 					$_REQUEST['discount_code'] = apply_filters( 'swsales_pmpro_landing_page_default_discount_code', $discount_code, $sitewide_sale );
 				}
 			}
@@ -924,15 +930,15 @@ class SWSales_Module_PMPro {
 		}
 
 		global $wpdb, $pmpro_pages;
-		if ( empty( $_REQUEST['level'] ) || ! empty( $_REQUEST['discount_code'] ) ) {
+		if ( empty( $_REQUEST['level'] ) || ! empty( $_REQUEST['discount_code'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; only checks which checkout parameters were passed.
 			return;
 		}
 		$discount_code_id = $active_sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id', null );
 		if ( null === $discount_code_id ) {
 			return;
 		}
-		$code = $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id=%d LIMIT 1", $discount_code_id ) );
- 		if ( pmpro_checkDiscountCode( $code, $_REQUEST['level'] ) ) {
+		$code = $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id=%d LIMIT 1", $discount_code_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer.
+ 		if ( pmpro_checkDiscountCode( $code, $_REQUEST['level'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only; pmpro_checkDiscountCode() casts the level ID with intval().
  			$_REQUEST['discount_code'] = $code;
  		}
 	}
@@ -958,7 +964,7 @@ class SWSales_Module_PMPro {
 		}
 		global $wpdb;
 		$discount_code_id = $sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id', null );
-		$discount_code = $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id=%d LIMIT 1", $discount_code_id ) );;
+		$discount_code = $wpdb->get_var( $wpdb->prepare( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id=%d LIMIT 1", $discount_code_id ) );; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer.
 
 		if ( null === $discount_code_id || empty( $discount_code ) ) {
 			return $cur_title;
@@ -985,7 +991,7 @@ class SWSales_Module_PMPro {
 		}
 		global $wpdb;
 
-		return $wpdb->get_var(
+		return $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report query on PMPro custom tables, which have no WordPress API or object cache layer.
 			$wpdb->prepare(
 				"
 				SELECT COUNT(*)
@@ -1017,7 +1023,7 @@ class SWSales_Module_PMPro {
 		}
 
 		global $wpdb;
-		$total_rev = $wpdb->get_var(
+		$total_rev = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report query on PMPro custom tables, which have no WordPress API or object cache layer.
 			$wpdb->prepare(
 				"
 				SELECT SUM(mo.total)
@@ -1050,7 +1056,7 @@ class SWSales_Module_PMPro {
 		}
 
 		global $wpdb;
-		$sale_revenue = $wpdb->get_var(
+		$sale_revenue = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report query on PMPro custom tables, which have no WordPress API or object cache layer.
 			$wpdb->prepare(
 				"
 				SELECT SUM(total) FROM (
@@ -1087,7 +1093,7 @@ class SWSales_Module_PMPro {
 			return $cur_revenue;
 		}
 		global $wpdb;
-		$other_revenue = $wpdb->get_var(
+		$other_revenue = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report query on PMPro custom tables, which have no WordPress API or object cache layer.
 			$wpdb->prepare(
 				"
 				SELECT SUM(total) FROM (
@@ -1131,7 +1137,7 @@ class SWSales_Module_PMPro {
 		}
 		global $wpdb;
 
-		$renewal_revenue = $wpdb->get_var(
+		$renewal_revenue = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report query on PMPro custom tables, which have no WordPress API or object cache layer.
 			$wpdb->prepare(
 				"
 				SELECT SUM(total) FROM (
@@ -1173,7 +1179,8 @@ class SWSales_Module_PMPro {
 			return $daily_revenue_chart_data;
 		}
 		global $wpdb;
-		$query_data = $wpdb->get_results(
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder -- '%s' is intentional; it receives the literal '%Y-%m-%d' DATE_FORMAT pattern so prepare() doesn't treat it as placeholders.
+		$query_data = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report query on PMPro custom tables, which have no WordPress API or object cache layer.
 			$wpdb->prepare(
 				"
 				SELECT DATE_FORMAT( DATE_ADD( o.timestamp, INTERVAL %d HOUR ), '%s') as date, SUM(o.total) as value
@@ -1194,6 +1201,7 @@ class SWSales_Module_PMPro {
 				get_gmt_from_date( $sitewide_sale->get_end_date( 'Y-m-d H:i:s' ) )
 			)
 		);
+		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder
 		foreach ( $query_data as $daily_revenue_obj ) {
 			if ( array_key_exists( $daily_revenue_obj->date, $daily_revenue_chart_data ) ) {
 				$daily_revenue_chart_data[$daily_revenue_obj->date] = floatval( $daily_revenue_obj->value );

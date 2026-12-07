@@ -160,7 +160,7 @@ class SWSales_Post_Types {
 	public static function set_active_sitewide_sale() {
 		check_ajax_referer( 'swsales_set_active_sitewide_sale', 'nonce' );
 
-		$sitewide_sale_id = intval( $_POST['sitewide_sale_id'] );
+		$sitewide_sale_id = isset( $_POST['sitewide_sale_id'] ) ? intval( $_POST['sitewide_sale_id'] ) : 0;
 		if ( 'sitewide_sale' !== get_post_type( $sitewide_sale_id ) || ! current_user_can( 'edit_post', $sitewide_sale_id ) ) {
 			wp_die( -1, 403 );
 		}

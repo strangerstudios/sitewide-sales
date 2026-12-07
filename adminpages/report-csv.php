@@ -1,12 +1,16 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 //only admins can get this
 if ( ! function_exists( "current_user_can" ) || ( ! current_user_can( "manage_options" ) ) ) {
 	die( esc_html__( "You do not have permissions to perform this action.", 'sitewide-sales' ) );
 }
 
 //get values from form
-if(isset($_REQUEST['sitewide_sale'])) {
-	$id = intval($_REQUEST['sitewide_sale']);
+if(isset($_REQUEST['sitewide_sale'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only CSV export, gated by the manage_options check above.
+	$id = intval($_REQUEST['sitewide_sale']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only CSV export, gated by the manage_options check above.
 	$sitewide_sale =  \Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale( $id );
 	$daily_revenue = $sitewide_sale->get_daily_sale_revenue();
 	$landing_page_post_id = $sitewide_sale->get_landing_page_post_id();
@@ -94,12 +98,12 @@ function swsales_transmit_report_data( $csv_fh, $filename, $headers = array() ) 
 
 	//did we accidentally send errors/warnings to browser?
 	if ( headers_sent() ) {
-		echo str_repeat( '-', 75 ) . "<br/>\n";
+		echo esc_html( str_repeat( '-', 75 ) ) . "<br/>\n";
 		echo 'Please open a support case and paste in the warnings/errors you see above this text to\n ';
 		echo '<a href="https://sitewidesales.com/support/?utm_source=plugin&utm_medium=swsales-report-csv&utm_campaign=support" target="_blank">Sitewide Sales support</a><br/>\n';
-		echo str_repeat( "=", 75 ) . "<br/>\n";
-		echo file_get_contents( $filename );
-		echo str_repeat( "=", 75 ) . "<br/>\n";
+		echo esc_html( str_repeat( "=", 75 ) ) . "<br/>\n";
+		echo wp_kses_post( file_get_contents( $filename ) );
+		echo esc_html( str_repeat( "=", 75 ) ) . "<br/>\n";
 	}
 
 	//transmission

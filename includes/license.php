@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! defined( 'SS_LICENSE_SERVER' ) ) {
     define( 'SS_LICENSE_SERVER', 'https://license.strangerstudios.com/' );
 }
@@ -107,7 +111,7 @@ add_action( 'swsales_license_check_key', 'swsales_license_check_key' );
  * Check if license prompt is paused.
  */
 function swsales_license_pause() {
-    if ( ! empty($_REQUEST['swsales_nag_paused'] ) && current_user_can( 'manage_options' ) ) {
+    if ( ! empty($_REQUEST['swsales_nag_paused'] ) && current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only snoozes the license nag for a week; gated by the manage_options check on this line.
 		$swsales_nag_paused = current_time( 'timestamp' ) + ( 3600*24*7 );
 		update_option('swsales_nag_paused', $swsales_nag_paused, 'no');
 		
@@ -134,16 +138,16 @@ function swsales_license_nag() {
         return;
     }
 
-    if ( empty( $_REQUEST['post_type'] ) ) {
+    if ( empty( $_REQUEST['post_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the current admin screen.
         return;
     }
 
-    if ( $_REQUEST['post_type'] !== 'sitewide_sale') {
+    if ( $_REQUEST['post_type'] !== 'sitewide_sale') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the current admin screen.
         return;        
     }
 
     // Don't load nag on license page.
-    if ( ! empty( $_REQUEST['page'] ) && $_REQUEST['page'] === 'sitewide_sales_license' ) {
+    if ( ! empty( $_REQUEST['page'] ) && $_REQUEST['page'] === 'sitewide_sales_license' ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the current admin screen.
         return;
     }
 
@@ -174,7 +178,7 @@ function swsales_license_nag() {
 				<?php }
 			?>
             <?php esc_html_e( 'A license key is required to receive automatic updates and support.', 'sitewide-sales' );?>
-            <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=sitewide_sale&page=sitewide_sales_license' ) );?>"><?php esc_html_e('More Info', 'sitewide-sales' );?></a>&nbsp;|&nbsp;<a href="<?php echo esc_url( add_query_arg('swsales_nag_paused', '1', $_SERVER['REQUEST_URI'] ) );?>"><?php esc_html_e( 'Dismiss', 'sitewide-sales' );?></a>
+            <a href="<?php echo esc_url( admin_url( 'edit.php?post_type=sitewide_sale&page=sitewide_sales_license' ) );?>"><?php esc_html_e('More Info', 'sitewide-sales' );?></a>&nbsp;|&nbsp;<a href="<?php echo esc_url( add_query_arg('swsales_nag_paused', '1', isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '' ) );?>"><?php esc_html_e( 'Dismiss', 'sitewide-sales' );?></a>
         </p>
     </div>
     <?php
@@ -206,7 +210,7 @@ function swsales_get_updates() {
 	$updates_timestamp = get_option( 'swsales_updates_timestamp', 0 );
 
 	// if no updates locally, we need to hit the server
-	if ( empty( $updates ) || ! empty( $_REQUEST['force-check'] ) || current_time( 'timestamp' ) > $updates_timestamp + 86400 && ! $connection_error ) {
+	if ( empty( $updates ) || ! empty( $_REQUEST['force-check'] ) || current_time( 'timestamp' ) > $updates_timestamp + 86400 && ! $connection_error ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only refreshes the cached update data from the license server.
 		/**
 		 * Filter to change the timeout for this wp_remote_get() request.
 		 *
@@ -455,10 +459,11 @@ function swsales_admin_init_updating_plugins() {
 		return;
 	}
 
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only; only inspects which plugins WordPress core is updating in order to block unlicensed updates. Core verifies its own nonces for the update itself.
 	// updating one or more plugins via Dashboard -> Upgrade
-	if ( basename( $_SERVER['SCRIPT_NAME'] ) == 'update.php' && ! empty( $_REQUEST['action'] ) && $_REQUEST['action'] == 'update-selected' && ! empty( $_REQUEST['plugins'] ) ) {
+	if ( isset( $_SERVER['SCRIPT_NAME'] ) && basename( sanitize_text_field( wp_unslash( $_SERVER['SCRIPT_NAME'] ) ) ) == 'update.php' && ! empty( $_REQUEST['action'] ) && $_REQUEST['action'] == 'update-selected' && ! empty( $_REQUEST['plugins'] ) ) {
 		// figure out which plugin we are updating
-		$plugins = explode( ',', stripslashes( $_GET['plugins'] ) );
+		$plugins = explode( ',', isset( $_GET['plugins'] ) ? sanitize_text_field( wp_unslash( $_GET['plugins'] ) ) : '' );
 		$plugins = array_map( 'urldecode', $plugins );
 
 		// look for updates
@@ -490,9 +495,9 @@ function swsales_admin_init_updating_plugins() {
 	}
 
 	// upgrading just one or plugin via an update.php link
-	if ( basename( $_SERVER['SCRIPT_NAME'] ) == 'update.php' && ! empty( $_REQUEST['action'] ) && $_REQUEST['action'] == 'upgrade-plugin' && ! empty( $_REQUEST['plugin'] ) ) {
+	if ( isset( $_SERVER['SCRIPT_NAME'] ) && basename( sanitize_text_field( wp_unslash( $_SERVER['SCRIPT_NAME'] ) ) ) == 'update.php' && ! empty( $_REQUEST['action'] ) && $_REQUEST['action'] == 'upgrade-plugin' && ! empty( $_REQUEST['plugin'] ) ) {
 		// figure out which plugin we are updating
-		$plugin = urldecode( trim( $_REQUEST['plugin'] ) );
+		$plugin = urldecode( trim( sanitize_text_field( wp_unslash( $_REQUEST['plugin'] ) ) ) );
 
 		$slug = str_replace( '.php', '', basename( $plugin ) );
 		$update = swsales_get_update_by_slug( $slug );
@@ -514,9 +519,9 @@ function swsales_admin_init_updating_plugins() {
 	}
 
 	// updating via AJAX on the plugins page
-	if ( basename( $_SERVER['SCRIPT_NAME'] ) == 'admin-ajax.php' && ! empty( $_REQUEST['action'] ) && $_REQUEST['action'] == 'update-plugin' && ! empty( $_REQUEST['plugin'] ) ) {
+	if ( isset( $_SERVER['SCRIPT_NAME'] ) && basename( sanitize_text_field( wp_unslash( $_SERVER['SCRIPT_NAME'] ) ) ) == 'admin-ajax.php' && ! empty( $_REQUEST['action'] ) && $_REQUEST['action'] == 'update-plugin' && ! empty( $_REQUEST['plugin'] ) ) {
 		// figure out which plugin we are updating
-		$plugin = urldecode( trim( $_REQUEST['plugin'] ) );
+		$plugin = urldecode( trim( sanitize_text_field( wp_unslash( $_REQUEST['plugin'] ) ) ) );
 
 		$slug = str_replace( '.php', '', basename( $plugin ) );
 		$update = swsales_get_update_by_slug( $slug );
@@ -528,5 +533,6 @@ function swsales_admin_init_updating_plugins() {
 			exit;
 		}
 	}
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 }
 add_action( 'admin_init', 'swsales_admin_init_updating_plugins' );

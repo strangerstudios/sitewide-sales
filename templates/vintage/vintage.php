@@ -5,6 +5,10 @@ namespace Sitewide_Sales\templates\vintage;
  * Vintage Template for Sitewide Sales
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Add template to list.
  */

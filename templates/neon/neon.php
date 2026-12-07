@@ -6,6 +6,10 @@ namespace Sitewide_Sales\templates\neon;
  *
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Add template to list.
  */

@@ -94,7 +94,7 @@ class SWSales_Module_WC {
 				// Query the database for the latest coupons and only retrieve ID and post_title (coupon name).
 				$coupon_limit = apply_filters( 'swsales_wc_coupon_limit', 5000 );
 				$coupon_limit = intval( $coupon_limit );
-				$coupons = $wpdb->get_results( $wpdb->prepare(
+				$coupons = $wpdb->get_results( $wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Lightweight ID/title list for the settings dropdown; get_posts() would load full post objects.
 					"SELECT ID, post_title
 					 FROM $wpdb->posts
 					 WHERE post_type = 'shop_coupon' AND post_status = 'publish'
@@ -161,8 +161,8 @@ class SWSales_Module_WC {
 	 * @param WP_Post $post object of the sitewide sale being edited.
 	 */
 	public static function save_metaboxes( $post_id, $post ) {
-		if ( isset( $_POST['swsales_wc_coupon_id'] ) ) {
-			update_post_meta( $post_id, 'swsales_wc_coupon_id', intval( $_POST['swsales_wc_coupon_id'] ) );
+		if ( isset( $_POST['swsales_wc_coupon_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Runs on the swsales_save_metaboxes action, after SWSales_MetaBoxes::save_swsales_metaboxes() verifies the nonce and edit_post capability.
+			update_post_meta( $post_id, 'swsales_wc_coupon_id', intval( $_POST['swsales_wc_coupon_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Runs on the swsales_save_metaboxes action, after SWSales_MetaBoxes::save_swsales_metaboxes() verifies the nonce and edit_post capability.
 		}
 	}
 
@@ -194,7 +194,7 @@ class SWSales_Module_WC {
 		global $wpdb;
 		check_ajax_referer( 'swsales_wc_create_coupon', 'nonce' );
 
-		$sitewide_sale_id = intval( $_REQUEST['swsales_wc_id'] );
+		$sitewide_sale_id = isset( $_REQUEST['swsales_wc_id'] ) ? intval( $_REQUEST['swsales_wc_id'] ) : 0;
 		if ( empty( $sitewide_sale_id ) ) {
 			echo json_encode(
 				array(
@@ -361,7 +361,7 @@ class SWSales_Module_WC {
 		$active_sitewide_sale = classes\SWSales_Sitewide_Sale::get_active_sitewide_sale();
 		
 		// If we're previewing a landing page, override the sale.
-		if ( ! empty( $_REQUEST['swsales_preview_time_period'] ) && $_REQUEST['swsales_preview_time_period'] === 'sale' && current_user_can( 'administrator' ) ) {
+		if ( ! empty( $_REQUEST['swsales_preview_time_period'] ) && $_REQUEST['swsales_preview_time_period'] === 'sale' && current_user_can( 'administrator' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
 			$queried_object = get_queried_object();
 			if ( ! empty( $queried_object ) ) {
 				$landing_page_sale = classes\SWSales_Sitewide_Sale::get_sitewide_sale_for_landing_page( $queried_object->ID );
@@ -386,8 +386,8 @@ class SWSales_Module_WC {
 		$landing_page_post_id             = intval( $active_sitewide_sale->get_landing_page_post_id() );
 		$on_landing_page = false;
 		if (
-			( ! empty( $_SERVER['REQUEST_URI'] ) && intval( url_to_postid( $_SERVER['REQUEST_URI'] ) ) === $landing_page_post_id ) ||
-			( ! empty( $_SERVER['HTTP_REFERER'] ) && intval( url_to_postid( $_SERVER['HTTP_REFERER'] ) ) === $landing_page_post_id )
+			( ! empty( $_SERVER['REQUEST_URI'] ) && intval( url_to_postid( $_SERVER['REQUEST_URI'] ) ) === $landing_page_post_id ) || // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only resolved to a post ID with url_to_postid() for a comparison.
+			( ! empty( $_SERVER['HTTP_REFERER'] ) && intval( url_to_postid( $_SERVER['HTTP_REFERER'] ) ) === $landing_page_post_id ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only resolved to a post ID with url_to_postid() for a comparison.
 		) {
 			$on_landing_page = true;
 		}
@@ -468,8 +468,8 @@ class SWSales_Module_WC {
 		$landing_page_post_id             = intval( $active_sitewide_sale->get_landing_page_post_id() );
 		$on_landing_page = false;
 		if (
-			( ! empty( $_SERVER['REQUEST_URI'] ) && intval( url_to_postid( $_SERVER['REQUEST_URI'] ) ) === $landing_page_post_id ) ||
-			( ! empty( $_SERVER['HTTP_REFERER'] ) && intval( url_to_postid( $_SERVER['HTTP_REFERER'] ) ) === $landing_page_post_id )
+			( ! empty( $_SERVER['REQUEST_URI'] ) && intval( url_to_postid( $_SERVER['REQUEST_URI'] ) ) === $landing_page_post_id ) || // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only resolved to a post ID with url_to_postid() for a comparison.
+			( ! empty( $_SERVER['HTTP_REFERER'] ) && intval( url_to_postid( $_SERVER['HTTP_REFERER'] ) ) === $landing_page_post_id ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only resolved to a post ID with url_to_postid() for a comparison.
 		) {
 			$on_landing_page = true;
 		}
@@ -599,7 +599,8 @@ class SWSales_Module_WC {
 		global $wpdb;
 		$coupon_id   = $sitewide_sale->get_meta_value( 'swsales_wc_coupon_id', null );
 		$coupon_code = wc_get_coupon_code_by_id( $coupon_id );
-		$query_data = $wpdb->get_results(
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder -- prepare() strips the quotes around '%s'; the first one receives the literal '%Y-%m-%d' DATE_FORMAT pattern.
+		$query_data = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over WooCommerce orders; WooCommerce has no API for this query.
 			$wpdb->prepare(
 				"
 				SELECT DATE_FORMAT(p.post_date, '%s') as date, SUM(pm.meta_value) as value
@@ -624,6 +625,7 @@ class SWSales_Module_WC {
 				$coupon_code
 			)
 		);
+		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder
 		foreach ( $query_data as $daily_revenue_obj ) {
 			if ( array_key_exists( $daily_revenue_obj->date, $daily_revenue_chart_data ) ) {
 				$daily_revenue_chart_data[$daily_revenue_obj->date] = floatval( $daily_revenue_obj->value );
@@ -689,7 +691,8 @@ class SWSales_Module_WC {
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
 		if ( class_exists( 'WC_Subscriptions' ) ) {
 			// WC Subscrtions enabled, see if there are any renewals in the period.
-			$renewal_revenue = $wpdb->get_var(
+			// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder -- prepare() strips the quotes around '%s'.
+			$renewal_revenue = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over WooCommerce orders; WooCommerce has no API for this query.
 				$wpdb->prepare(
 					"SELECT SUM(order_total_meta.meta_value)
 						FROM {$wpdb->postmeta} as order_total_meta
@@ -713,6 +716,7 @@ class SWSales_Module_WC {
 					$sale_end_date
 				)
 			);
+			// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder
 		}
 		return $format_price ? wp_strip_all_tags( wc_price( $renewal_revenue ) ) : $renewal_revenue;
 	}
@@ -734,16 +738,22 @@ class SWSales_Module_WC {
 		global $wpdb;
 		$sale_start_date = $sitewide_sale->get_start_date('Y-m-d H:i:s');
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
-		$total_rev = $wpdb->get_var( "
-			SELECT DISTINCT SUM(pm.meta_value)
-			FROM {$wpdb->prefix}posts as p
-			INNER JOIN {$wpdb->prefix}postmeta as pm ON p.ID = pm.post_id
-			WHERE p.post_type = 'shop_order'
-			AND p.post_status IN ('wc-processing','wc-completed')
-			AND p.post_date >= '{$sale_start_date}'
-			AND p.post_date <= '{$sale_end_date}'
-			AND pm.meta_key = '_order_total'
-		" );
+		$total_rev = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over WooCommerce orders; WooCommerce has no API for this query.
+			$wpdb->prepare(
+				"
+				SELECT DISTINCT SUM(pm.meta_value)
+				FROM {$wpdb->prefix}posts as p
+				INNER JOIN {$wpdb->prefix}postmeta as pm ON p.ID = pm.post_id
+				WHERE p.post_type = 'shop_order'
+				AND p.post_status IN ('wc-processing','wc-completed')
+				AND p.post_date >= %s
+				AND p.post_date <= %s
+				AND pm.meta_key = '_order_total'
+				",
+				$sale_start_date,
+				$sale_end_date
+			)
+		);
 
 		return $format_price ? wp_strip_all_tags( wc_price( $total_rev ) ) : $total_rev;
 	}

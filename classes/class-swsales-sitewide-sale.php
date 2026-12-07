@@ -310,7 +310,7 @@ class SWSales_Sitewide_Sale {
 				return $this->is_running();
 			case 'landing':
 				$cookie_name = 'swsales_' . $this->get_id() . '_tracking';
-				return ( $this->is_running() && isset( $_COOKIE[ $cookie_name ] ) && false !== strpos( $_COOKIE[ $cookie_name ], ';1' ) );
+				return ( $this->is_running() && isset( $_COOKIE[ $cookie_name ] ) && false !== strpos( sanitize_text_field( wp_unslash( $_COOKIE[ $cookie_name ] ) ), ';1' ) );
 			default:
 				return false;
 		}
@@ -565,7 +565,7 @@ class SWSales_Sitewide_Sale {
 
 		// Allow admins to preview the sale period and banners.
 		// This logic shows banner or landing page content regardless of whether sale is 'active' or in the 'sale' period.
-		if ( current_user_can( 'administrator' ) && ( isset( $_REQUEST['swsales_preview_time_period'] ) || isset( $_REQUEST['swsales_preview_sale_banner'] ) ) ) {
+		if ( current_user_can( 'administrator' ) && ( isset( $_REQUEST['swsales_preview_time_period'] ) || isset( $_REQUEST['swsales_preview_sale_banner'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
 			return true;
 		}
 
