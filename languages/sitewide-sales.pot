@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Stranger Studios <info@strangerstudios.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T16:02:30+00:00\n"
-"Project-Id-Version: Sitewide Sales 1.4.6\n"
+"POT-Creation-Date: 2026-12-10T17:27:49+00:00\n"
+"Project-Id-Version: Sitewide Sales 1.4.7\n"
 "Report-Msgid-Bugs-To: info@strangerstudios.com\n"
 "X-Domain: sitewide-sales\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -670,30 +670,30 @@ msgid "Overall Sale Performance"
 msgstr ""
 
 #: classes/class-swsales-reports.php:186
-#: classes/class-swsales-reports.php:571
+#: classes/class-swsales-reports.php:570
 msgid "Banner Reach"
 msgstr ""
 
 #: classes/class-swsales-reports.php:187
-#: classes/class-swsales-reports.php:575
+#: classes/class-swsales-reports.php:574
 msgid "Landing Page Visits"
 msgstr ""
 
 #: classes/class-swsales-reports.php:188
-#: classes/class-swsales-reports.php:579
+#: classes/class-swsales-reports.php:578
 msgid "Conversions"
 msgstr ""
 
 #: classes/class-swsales-reports.php:189
-#: classes/class-swsales-reports.php:350
-#: classes/class-swsales-reports.php:473
-#: classes/class-swsales-reports.php:583
+#: classes/class-swsales-reports.php:349
+#: classes/class-swsales-reports.php:472
+#: classes/class-swsales-reports.php:582
 msgid "Sale Revenue"
 msgstr ""
 
 #. Translators: %s: number of days
 #: classes/class-swsales-reports.php:226
-#: classes/class-swsales-reports.php:510
+#: classes/class-swsales-reports.php:509
 #, php-format
 msgid "(%s Day)"
 msgid_plural "(%s Days)"
@@ -714,45 +714,45 @@ msgstr[1] ""
 msgid "Checkout Conversions"
 msgstr ""
 
-#: classes/class-swsales-reports.php:332
+#: classes/class-swsales-reports.php:331
 msgid "Sale Revenue By Day"
 msgstr ""
 
 #. Translators: %s: number of days
-#: classes/class-swsales-reports.php:337
+#: classes/class-swsales-reports.php:336
 #, php-format
 msgid "This chart shows the last %s days of sale performance."
 msgstr ""
 
-#: classes/class-swsales-reports.php:349
+#: classes/class-swsales-reports.php:348
 msgid "DAY"
 msgstr ""
 
-#: classes/class-swsales-reports.php:354
+#: classes/class-swsales-reports.php:353
 msgid "Comparison Sale Revenue"
 msgstr ""
 
-#: classes/class-swsales-reports.php:379
+#: classes/class-swsales-reports.php:378
 msgid "Best Day"
 msgstr ""
 
-#: classes/class-swsales-reports.php:381
+#: classes/class-swsales-reports.php:380
 msgid "Today"
 msgstr ""
 
-#: classes/class-swsales-reports.php:468
+#: classes/class-swsales-reports.php:467
 msgid "Revenue Breakdown"
 msgstr ""
 
-#: classes/class-swsales-reports.php:474
+#: classes/class-swsales-reports.php:473
 msgid "Other New Revenue"
 msgstr ""
 
-#: classes/class-swsales-reports.php:475
+#: classes/class-swsales-reports.php:474
 msgid "Renewals"
 msgstr ""
 
-#: classes/class-swsales-reports.php:476
+#: classes/class-swsales-reports.php:475
 msgid "Total Revenue in Period"
 msgstr ""
 
