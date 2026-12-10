@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 	/**
 	 * Set up the module.
@@ -35,8 +39,8 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 	public static function choose_banner() {
 		// are we previewing?
 		$preview = false;
-		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) {
-			$active_sitewide_sale = Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale( intval( $_REQUEST['swsales_preview_sale_banner'] ) );
+		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+			$active_sitewide_sale = Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale( intval( $_REQUEST['swsales_preview_sale_banner'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 			$preview              = true;
 		} else {
 			$active_sitewide_sale = self::is_used_by_active_sitewide_sale();
@@ -91,8 +95,8 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 	 * Applies user's custom css to banner
 	 */
 	public static function apply_custom_css() {
-		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) {
-			$active_sitewide_sale = Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale( intval( $_REQUEST['swsales_preview_sale_banner'] ) );
+		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+			$active_sitewide_sale = Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale( intval( $_REQUEST['swsales_preview_sale_banner'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 		} else {
 			$active_sitewide_sale = self::is_used_by_active_sitewide_sale();
 		}
@@ -132,8 +136,8 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 			case 'show_top_banner':
 			case 'show_bottom_banner':
 			case 'show_bottom_right_banner':
-				if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) {
-					$active_sitewide_sale = Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale( intval( $_REQUEST['swsales_preview_sale_banner'] ) );
+				if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+					$active_sitewide_sale = Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale( intval( $_REQUEST['swsales_preview_sale_banner'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 				} else {
 					$active_sitewide_sale = Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_active_sitewide_sale();
 				}
@@ -169,7 +173,7 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 						<?php
 						switch ( $name ) {
 							case 'show_top_banner':
-								echo $banner_dismiss_link_html;
+								echo $banner_dismiss_link_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static dismiss link markup, filterable via swsales_banner_dismiss_link_html.
 								?>
 								<p class="swsales-banner-title"><?php echo wp_kses_post( $banner_info['title'] ); ?></p>
 								<p class="swsales-banner-content"><?php echo wp_kses_post( apply_filters( 'swsales_banner_text', $banner_info['text'], 'top', $active_sitewide_sale ) ); ?></p>
@@ -183,7 +187,7 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 								<?php
 								break;
 							case 'show_bottom_banner':
-								echo $banner_dismiss_link_html;
+								echo $banner_dismiss_link_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static dismiss link markup, filterable via swsales_banner_dismiss_link_html.
 								?>
 								<div class="swsales-banner-inner-left">
 									<p class="swsales-banner-title"><?php echo wp_kses_post( $banner_info['title'] ); ?></p>
@@ -201,7 +205,7 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 								<?php
 								break;
 							case 'show_bottom_right_banner':
-								echo $banner_dismiss_link_html;
+								echo $banner_dismiss_link_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static dismiss link markup, filterable via swsales_banner_dismiss_link_html.
 								?>
 								<p class="swsales-banner-title"><?php echo wp_kses_post( $banner_info['title'] ); ?></p>
 								<p class="swsales-banner-content"><?php echo wp_kses_post( apply_filters( 'swsales_banner_text', $banner_info['text'], 'bottom_right', $active_sitewide_sale ) ); ?></p>
@@ -232,7 +236,7 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 				$content = apply_filters( 'swsales_banner_content', $content, $banner_info['template'], $banner_info['location'] );
 
 				// Echo the banner content.
-				echo $content;
+				echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Banner HTML built above from escaped values; filterable via swsales_banner_content.
 				break;
 			default:
 				// Throw exception if method not supported.
@@ -386,13 +390,14 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 	 * @param WP_Post $post The post being saved.
 	 */
     protected static function save_banner_settings( $post_id, $post ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Runs from SWSales_MetaBoxes::save_swsales_metaboxes(), after it verifies the nonce and edit_post capability.
 		if ( isset( $_POST['swsales_banner_location'] ) ) {
-			update_post_meta( $post_id, 'swsales_banner_location', sanitize_text_field( $_POST['swsales_banner_location'] ) );
+			update_post_meta( $post_id, 'swsales_banner_location', sanitize_text_field( $_POST['swsales_banner_location'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 			delete_post_meta( $post_id, 'swsales_use_banner' );
 		}
 
 		if ( isset( $_POST['swsales_banner_template'] ) ) {
-			update_post_meta( $post_id, 'swsales_banner_template', sanitize_text_field( $_POST['swsales_banner_template'] ) );
+			update_post_meta( $post_id, 'swsales_banner_template', sanitize_text_field( $_POST['swsales_banner_template'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
 		if ( ! empty( $_POST['swsales_banner_title'] ) ) {
@@ -408,7 +413,7 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 		}
 
 		if ( ! empty( $_POST['swsales_banner_button_text'] ) ) {
-			update_post_meta( $post_id, 'swsales_banner_button_text', wp_kses_post( stripslashes( $_POST['swsales_banner_button_text'] ) ) );
+			update_post_meta( $post_id, 'swsales_banner_button_text', wp_kses_post( wp_unslash( $_POST['swsales_banner_button_text'] ) ) );
 			delete_post_meta( $post_id, 'swsales_link_text' );
 		} elseif ( isset( $_POST['swsales_banner_button_text'] ) ) {
 			update_post_meta( $post_id, 'swsales_banner_button_text', 'Buy Now' );
@@ -416,9 +421,10 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 		}
 
 		if ( isset( $_POST['swsales_banner_css'] ) ) {
-			update_post_meta( $post_id, 'swsales_banner_css', wp_kses_post( stripslashes( $_POST['swsales_banner_css'] ) ) );
+			update_post_meta( $post_id, 'swsales_banner_css', wp_kses_post( wp_unslash( $_POST['swsales_banner_css'] ) ) );
 			delete_post_meta( $post_id, 'swsales_css_option' );
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	}
 
 	/**
@@ -436,8 +442,8 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 			$banner_info['location'] = $sitewide_sale->get_meta_value( 'swsales_use_banner', '' );
 		}
 		// Update location in case we are previewing.
-		if ( ! is_admin() && current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner_type'] ) ) {
-			$banner_info['location'] = $_REQUEST['swsales_preview_sale_banner_type'];
+		if ( ! is_admin() && current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner_type'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+			$banner_info['location'] = sanitize_text_field( wp_unslash( $_REQUEST['swsales_preview_sale_banner_type'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 		}
 
 		$banner_info['template'] = $sitewide_sale->get_meta_value( 'swsales_banner_template', '' );

@@ -69,9 +69,11 @@ function swsales_is_admin_page( $passed_page = '', $passed_view = '' ) {
 	global $pagenow, $typenow;
 
 	$found      = false;
-	$post_type  = isset( $_GET['post_type'] )  ? strtolower( $_GET['post_type'] )  : false;
-	$action     = isset( $_GET['action'] )     ? strtolower( $_GET['action'] )     : false;
-	$page       = isset( $_GET['page'] )       ? strtolower( $_GET['page'] )       : false;
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only check of the current admin screen.
+	$post_type  = isset( $_GET['post_type'] )  ? strtolower( sanitize_text_field( wp_unslash( $_GET['post_type'] ) ) )  : false;
+	$action     = isset( $_GET['action'] )     ? strtolower( sanitize_text_field( wp_unslash( $_GET['action'] ) ) )     : false;
+	$page       = isset( $_GET['page'] )       ? strtolower( sanitize_text_field( wp_unslash( $_GET['page'] ) ) )       : false;
+	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 	switch ( $passed_page ) {
 		default:

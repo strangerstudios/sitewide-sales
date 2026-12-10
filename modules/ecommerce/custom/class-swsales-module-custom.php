@@ -95,15 +95,17 @@ class SWSales_Module_Custom {
 	 * @param WP_Post $post object of the sitewide sale being edited.
 	 */
 	public static function swsales_save_metaboxes( $post_id, $post ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Runs on the swsales_save_metaboxes action, after SWSales_MetaBoxes::save_swsales_metaboxes() verifies the nonce and edit_post capability.
 		if ( isset( $_POST['swsales_custom_coupon'] ) ) {
-			update_post_meta( $post_id, 'swsales_custom_coupon', sanitize_text_field( $_POST['swsales_custom_coupon'] ) );
+			update_post_meta( $post_id, 'swsales_custom_coupon', sanitize_text_field( $_POST['swsales_custom_coupon'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 		if ( isset( $_POST['swsales_custom_confirmation_url'] ) ) {
-			update_post_meta( $post_id, 'swsales_custom_confirmation_url', sanitize_text_field( $_POST['swsales_custom_confirmation_url'] ) );
+			update_post_meta( $post_id, 'swsales_custom_confirmation_url', sanitize_text_field( $_POST['swsales_custom_confirmation_url'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 		if ( isset( $_POST['swsales_custom_average_order_value'] ) ) {
 			update_post_meta( $post_id, 'swsales_custom_average_order_value', floatval( $_POST['swsales_custom_average_order_value'] ) );
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 	} // end swsales_save_metaboxes()
 
 	/**

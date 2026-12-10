@@ -2,6 +2,10 @@
 /**
  * Helper functions, often wrapping some functionality burried in a class.
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
  
  /**
   * What is the active sitewide sale id?
@@ -46,8 +50,8 @@
  function swsales_banner_template( ) {
 
 	// Get the active sitewide sale or the sale being previewed.
-	if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) {
-		$sitewide_sale_id = intval( $_REQUEST['swsales_preview_sale_banner'] );
+	if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+		$sitewide_sale_id = intval( $_REQUEST['swsales_preview_sale_banner'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 	} else {
 		$sitewide_sale_id = swsales_active_sitewide_sale_id();
 	}
@@ -74,8 +78,8 @@ function swsales_coupon( $sitewide_sale = null ) {
 		$sitewide_sale_id = swsales_active_sitewide_sale_id();
 		if ( is_numeric( $sitewide_sale ) ) {
 			$sitewide_sale_id = intval( $sitewide_sale );
-		} elseif ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) {
-			$sitewide_sale_id = intval( $_REQUEST['swsales_preview_sale_banner'] );
+		} elseif ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+			$sitewide_sale_id = intval( $_REQUEST['swsales_preview_sale_banner'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 		}
 		$sitewide_sale = \Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale( $sitewide_sale_id );
 	}

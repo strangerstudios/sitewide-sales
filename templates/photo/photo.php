@@ -6,6 +6,10 @@ namespace Sitewide_Sales\templates\photo;
  *
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Add template to list.
  */

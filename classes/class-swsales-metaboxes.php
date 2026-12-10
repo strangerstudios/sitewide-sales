@@ -29,7 +29,7 @@ class SWSales_MetaBoxes {
 			wp_register_script( 'swsales_cpt_meta', plugins_url( 'js/swsales-cpt-meta.js', SWSALES_BASENAME ), array( 'jquery' ), SWSALES_VERSION );
 			wp_enqueue_script( 'swsales_cpt_meta' );
 
-			$pages_with_swsales_shortcode = $wpdb->get_col(
+			$pages_with_swsales_shortcode = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Static LIKE search of page content for the shortcode on the edit screen; WP_Query has no content search for this.
 				"SELECT ID
 				 FROM $wpdb->posts
 				 WHERE post_type = 'page'
@@ -137,7 +137,7 @@ class SWSales_MetaBoxes {
 
 		// TODO: Think about whether should automatically be set as active sitewide sale
 		$init_checked = false;
-		if ( isset( $_REQUEST['set_sitewide_sale'] ) && 'true' === $_REQUEST['set_sitewide_sale'] ) {
+		if ( isset( $_REQUEST['set_sitewide_sale'] ) && 'true' === $_REQUEST['set_sitewide_sale'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; only pre-checks a checkbox on the edit form.
 			$init_checked = true;
 		} else {
 			$options = SWSales_Settings::get_options();
@@ -712,7 +712,7 @@ class SWSales_MetaBoxes {
 		}
 
 		// Add nonce for security and authentication.
-		$nonce_name   = isset( $_POST['custom_nonce'] ) ? sanitize_text_field( $_POST['custom_nonce'] ) : '';
+		$nonce_name   = isset( $_POST['custom_nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['custom_nonce'] ) ) : '';
 		$nonce_action = 'custom_nonce_action';
 
 		// Check if nonce is set.
@@ -736,25 +736,25 @@ class SWSales_MetaBoxes {
 		}
 
 		if ( isset( $_POST['swsales_sale_type'] ) ) {
-			update_post_meta( $post_id, 'swsales_sale_type', sanitize_text_field( $_POST['swsales_sale_type'] ) );
+			update_post_meta( $post_id, 'swsales_sale_type', sanitize_text_field( $_POST['swsales_sale_type'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
 		if ( ! empty( $_POST['swsales_hide_banner_by_role'] ) && is_array( $_POST['swsales_hide_banner_by_role'] )) {
-			$swsales_hide_banner_by_role = array_map( 'sanitize_text_field', $_POST['swsales_hide_banner_by_role'] );
+			$swsales_hide_banner_by_role = array_map( 'sanitize_text_field', $_POST['swsales_hide_banner_by_role'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 			update_post_meta( $post_id, 'swsales_hide_banner_by_role', wp_json_encode( $swsales_hide_banner_by_role ) );
 		} elseif ( ! empty( $_POST['swsales_hide_banner_by_role_exists'] ) ) {
 			update_post_meta( $post_id, 'swsales_hide_banner_by_role', wp_json_encode( array() ) );
 		}
 
 		if ( ! empty( $_POST['swsales_hide_for_roles'] ) && is_array( $_POST['swsales_hide_for_roles'] )) {
-			$swsales_hide_for_roles = array_map( 'sanitize_text_field', $_POST['swsales_hide_for_roles'] );
+			$swsales_hide_for_roles = array_map( 'sanitize_text_field', $_POST['swsales_hide_for_roles'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 			update_post_meta( $post_id, 'swsales_hide_for_roles', wp_json_encode( $swsales_hide_for_roles ) );
 		} elseif ( ! empty( $_POST['swsales_hide_for_roles_exists'] ) ) {
 			update_post_meta( $post_id, 'swsales_hide_for_roles', wp_json_encode( array() ) );
 		}
 
 		if ( isset( $_POST['swsales_automatic_discount'] ) ) {
-			update_post_meta( $post_id, 'swsales_automatic_discount', sanitize_text_field( $_POST['swsales_automatic_discount'] ) );
+			update_post_meta( $post_id, 'swsales_automatic_discount', sanitize_text_field( $_POST['swsales_automatic_discount'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
 		if ( ! empty( $_POST['swsales_landing_page_post_id'] ) ) {
@@ -762,11 +762,11 @@ class SWSales_MetaBoxes {
 			update_post_meta( intval( $_POST['swsales_landing_page_post_id'] ), 'swsales_sitewide_sale_id', $post_id );
 		} elseif ( isset( $_POST['swsales_landing_page_post_id'] ) ) {
 			update_post_meta( $post_id, 'swsales_landing_page_post_id', false );
-			delete_post_meta( intval( $_REQUEST['swsales_old_landing_page_post_id'] ), 'swsales_sitewide_sale_id' );
+			delete_post_meta( intval( $_REQUEST['swsales_old_landing_page_post_id'] ), 'swsales_sitewide_sale_id' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- A missing value casts to 0, which delete_post_meta() rejects.
 		}
 
 		if ( isset( $_POST['swsales_landing_page_template'] ) ) {
-			update_post_meta( $post_id, 'swsales_landing_page_template', sanitize_text_field( $_POST['swsales_landing_page_template'] ) );
+			update_post_meta( $post_id, 'swsales_landing_page_template', sanitize_text_field( $_POST['swsales_landing_page_template'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
 		if ( isset( $_POST['swsales_start_day'] ) &&
@@ -774,30 +774,30 @@ class SWSales_MetaBoxes {
 				isset( $_POST['swsales_end_day'] ) &&
 				isset( $_POST['swsales_end_time'] )
 		) {
-			$start_date = $_POST['swsales_start_day'] . ' ' . $_POST['swsales_start_time'] . ':00' ;
+			$start_date = sanitize_text_field( $_POST['swsales_start_day'] ) . ' ' . sanitize_text_field( $_POST['swsales_start_time'] ) . ':00' ; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 			update_post_meta( $post_id, 'swsales_start_date', $start_date );
-			$end_date = $_POST['swsales_end_day'] . ' ' . $_POST['swsales_end_time'] . ':00' ;
+			$end_date = sanitize_text_field( $_POST['swsales_end_day'] ) . ' ' . sanitize_text_field( $_POST['swsales_end_time'] ) . ':00' ; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 			update_post_meta( $post_id, 'swsales_end_date', $end_date );
 		}
 
 		if ( isset( $_POST['swsales_pre_sale_content'] ) ) {
-			update_post_meta( $post_id, 'swsales_pre_sale_content', wp_kses_post( $_POST['swsales_pre_sale_content'] ) );
+			update_post_meta( $post_id, 'swsales_pre_sale_content', wp_kses_post( $_POST['swsales_pre_sale_content'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
 		if ( isset( $_POST['swsales_sale_content'] ) ) {
-			update_post_meta( $post_id, 'swsales_sale_content', wp_kses_post( $_POST['swsales_sale_content'] ) );
+			update_post_meta( $post_id, 'swsales_sale_content', wp_kses_post( $_POST['swsales_sale_content'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
 		if ( isset( $_POST['swsales_post_sale_content'] ) ) {
-			update_post_meta( $post_id, 'swsales_post_sale_content', wp_kses_post( $_POST['swsales_post_sale_content'] ) );
+			update_post_meta( $post_id, 'swsales_post_sale_content', wp_kses_post( $_POST['swsales_post_sale_content'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
 		if ( isset( $_POST['swsales_banner_module'] ) ) {
-			update_post_meta( $post_id, 'swsales_banner_module', sanitize_text_field( $_POST['swsales_banner_module'] ) );
+			update_post_meta( $post_id, 'swsales_banner_module', sanitize_text_field( $_POST['swsales_banner_module'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
 		if ( isset( $_POST['swsales_banner_close_behavior'] ) ) {
-			update_post_meta( $post_id, 'swsales_banner_close_behavior', sanitize_text_field( $_POST['swsales_banner_close_behavior'] ) );
+			update_post_meta( $post_id, 'swsales_banner_close_behavior', sanitize_text_field( $_POST['swsales_banner_close_behavior'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
 		if ( ! empty( $_POST['swsales_hide_on_checkout'] ) ) {
@@ -823,11 +823,11 @@ class SWSales_MetaBoxes {
 
 		if ( isset( $_POST['swsales_preview'] ) ) {
 			$url_to_open = get_home_url() . '?swsales_preview_sale_banner=' . $post_id;
-			wp_redirect( esc_url_raw( $url_to_open ) );
+			wp_safe_redirect( esc_url_raw( $url_to_open ) );
 			exit();
 		}
 		if ( isset( $_POST['swsales_view_reports'] ) ) {
-			wp_redirect( esc_url_raw( admin_url( 'admin.php?page=pmpro-reports&report=swsales_reports' ) ) );
+			wp_safe_redirect( esc_url_raw( admin_url( 'admin.php?page=pmpro-reports&report=swsales_reports' ) ) );
 			exit();
 		}
 	}
@@ -838,7 +838,7 @@ class SWSales_MetaBoxes {
 	public static function create_landing_page_ajax() {
 		check_ajax_referer( 'swsales_create_landing_page', 'nonce' );
 
-		$sitewide_sale_id = intval( $_REQUEST['swsales_id'] );
+		$sitewide_sale_id = isset( $_REQUEST['swsales_id'] ) ? intval( $_REQUEST['swsales_id'] ) : 0;
 		if ( empty( $sitewide_sale_id ) ) {
 			echo json_encode(
 				array(
@@ -865,7 +865,7 @@ class SWSales_MetaBoxes {
 			exit;
 		}
 
-		$landing_page_title = sanitize_text_field( $_REQUEST['swsales_landing_page_title'] );
+		$landing_page_title = isset( $_REQUEST['swsales_landing_page_title'] ) ? sanitize_text_field( $_REQUEST['swsales_landing_page_title'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- wp_insert_post() expects slashed data and unslashes it itself.
 		if ( empty( $landing_page_title ) ) {
 			$landing_page_title = esc_html__( 'Sitewide Sale Landing Page', 'sitewide-sales' );
 		}

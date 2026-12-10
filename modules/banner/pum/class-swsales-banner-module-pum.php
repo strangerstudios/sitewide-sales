@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class SWSales_Banner_Module_PUM extends SWSales_Banner_Module {
 	/**
 	 * Set up the module.
@@ -140,8 +144,8 @@ class SWSales_Banner_Module_PUM extends SWSales_Banner_Module {
 	 * @param WP_Post $post The post being saved.
 	 */
 	protected static function save_banner_settings( $post_id, $post ) {
-		if ( isset( $_POST['swsales_banner_pum_popup_id'] ) ) {
-			update_post_meta( $post_id, 'swsales_banner_pum_popup_id', sanitize_text_field( $_POST['swsales_banner_pum_popup_id'] ) );
+		if ( isset( $_POST['swsales_banner_pum_popup_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Runs from SWSales_MetaBoxes::save_swsales_metaboxes(), after it verifies the nonce and edit_post capability.
+			update_post_meta( $post_id, 'swsales_banner_pum_popup_id', sanitize_text_field( $_POST['swsales_banner_pum_popup_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Nonce verified in SWSales_MetaBoxes::save_swsales_metaboxes(); update_post_meta() expects slashed data.
 		}
     }
 

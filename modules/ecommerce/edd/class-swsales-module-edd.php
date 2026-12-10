@@ -167,8 +167,8 @@ class SWSales_Module_EDD {
 	 * @param WP_Post $post object of the sitewide sale being edited.
 	 */
 	public static function save_metaboxes( $post_id, $post ) {
-		if ( isset( $_POST['swsales_edd_coupon_id'] ) ) {
-			update_post_meta( $post_id, 'swsales_edd_coupon_id', intval( $_POST['swsales_edd_coupon_id'] ) );
+		if ( isset( $_POST['swsales_edd_coupon_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Runs on the swsales_save_metaboxes action, after SWSales_MetaBoxes::save_swsales_metaboxes() verifies the nonce and edit_post capability.
+			update_post_meta( $post_id, 'swsales_edd_coupon_id', intval( $_POST['swsales_edd_coupon_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Runs on the swsales_save_metaboxes action, after SWSales_MetaBoxes::save_swsales_metaboxes() verifies the nonce and edit_post capability.
 		}
 	}
 
@@ -200,7 +200,7 @@ class SWSales_Module_EDD {
 		global $wpdb;
 		check_ajax_referer( 'swsales_edd_create_coupon', 'nonce' );
 
-		$sitewide_sale_id = intval( $_REQUEST['swsales_edd_id'] );
+		$sitewide_sale_id = isset( $_REQUEST['swsales_edd_id'] ) ? intval( $_REQUEST['swsales_edd_id'] ) : 0;
 		if ( empty( $sitewide_sale_id ) ) {
 			echo json_encode(
 				array(
@@ -249,8 +249,8 @@ class SWSales_Module_EDD {
 		$code->code = $coupon_code;
 		$code->type = $discount_type;
 		$code->amount = $amount;
-		$code->start = get_gmt_from_date( sanitize_text_field( $_REQUEST['swsales_start'] ), 'Y-m-d H:i:s' );
-		$code->expiration = get_gmt_from_date( sanitize_text_field( $_REQUEST['swsales_end'] ), 'Y-m-d H:i:s' );
+		$code->start = get_gmt_from_date( isset( $_REQUEST['swsales_start'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['swsales_start'] ) ) : '', 'Y-m-d H:i:s' );
+		$code->expiration = get_gmt_from_date( isset( $_REQUEST['swsales_end'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['swsales_end'] ) ) : '', 'Y-m-d H:i:s' );
 
 		$code->save();
 
@@ -311,7 +311,7 @@ class SWSales_Module_EDD {
 			}	
 
 			$code = new \EDD_Discount( $discount_code_id );
-	 		if ( !empty( $code ) && empty( $_REQUEST['discount'] ) ) {
+	 		if ( !empty( $code ) && empty( $_REQUEST['discount'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; only checks whether a discount was already passed.
  				//Set it in the $_REQUEST and EDD Session as the EDD init runs at priority 0
 	 			$_REQUEST['discount'] = $code->code;		 			
 	 			EDD()->session->set( 'preset_discount', $code->code );
@@ -516,7 +516,8 @@ class SWSales_Module_EDD {
 		$coupon_id   = $sitewide_sale->get_meta_value( 'swsales_edd_coupon_id', null );
 		$coupon_code = new \EDD_Discount( $coupon_id );
 
-		$query_data = $wpdb->get_results(
+		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder -- prepare() strips the quotes around '%s'; the first one receives the literal '%Y-%m-%d' DATE_FORMAT pattern.
+		$query_data = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over Easy Digital Downloads orders; EDD has no API for this query.
 			$wpdb->prepare(
 				"
 				SELECT DATE_FORMAT(p.date_completed, '%s') as date, SUM(p.total) as value
@@ -538,6 +539,7 @@ class SWSales_Module_EDD {
 				$coupon_code->code
 			)
 		);
+		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder
 		foreach ( $query_data as $daily_revenue_obj ) {
 			if ( array_key_exists( $daily_revenue_obj->date, $daily_revenue_chart_data ) ) {
 				$daily_revenue_chart_data[$daily_revenue_obj->date] = floatval( $daily_revenue_obj->value );
@@ -579,16 +581,22 @@ class SWSales_Module_EDD {
 		$sale_start_date = $sitewide_sale->get_start_date('Y-m-d H:i:s');
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
 
-		$conversion_count = $wpdb->get_results( "
-			SELECT *
-			FROM {$wpdb->prefix}posts as p
-			INNER JOIN {$wpdb->prefix}postmeta as eddoa ON p.ID = eddoa.post_id
-			WHERE p.post_type = 'edd_payment'
-			AND p.post_status = 'publish'
-			AND p.post_date >= '{$sale_start_date}'
-			AND p.post_date <= '{$sale_end_date}'
-			AND eddoa.meta_key = '_edd_payment_meta' 
-		" );
+		$conversion_count = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report query over legacy Easy Digital Downloads payments; EDD has no API for this query.
+			$wpdb->prepare(
+				"
+				SELECT *
+				FROM {$wpdb->prefix}posts as p
+				INNER JOIN {$wpdb->prefix}postmeta as eddoa ON p.ID = eddoa.post_id
+				WHERE p.post_type = 'edd_payment'
+				AND p.post_status = 'publish'
+				AND p.post_date >= %s
+				AND p.post_date <= %s
+				AND eddoa.meta_key = '_edd_payment_meta'
+				",
+				$sale_start_date,
+				$sale_end_date
+			)
+		);
 		
 		$conversion = array();
 
@@ -630,16 +638,22 @@ class SWSales_Module_EDD {
 		$coupon_id   = $sitewide_sale->get_meta_value( 'swsales_edd_coupon_id', null );
 		$coupon_code = new \EDD_Discount( $coupon_id );
 
-		$sale_revenue = $wpdb->get_results( "
-			SELECT *
-			FROM {$wpdb->prefix}posts as p
-			INNER JOIN {$wpdb->prefix}postmeta as eddoa ON p.ID = eddoa.post_id
-			WHERE p.post_type = 'edd_payment'
-			AND p.post_status = 'publish'
-			AND p.post_date >= '{$sale_start_date}'
-			AND p.post_date <= '{$sale_end_date}'
-			AND eddoa.meta_key = '_edd_payment_meta' 
-		" );
+		$sale_revenue = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report query over legacy Easy Digital Downloads payments; EDD has no API for this query.
+			$wpdb->prepare(
+				"
+				SELECT *
+				FROM {$wpdb->prefix}posts as p
+				INNER JOIN {$wpdb->prefix}postmeta as eddoa ON p.ID = eddoa.post_id
+				WHERE p.post_type = 'edd_payment'
+				AND p.post_status = 'publish'
+				AND p.post_date >= %s
+				AND p.post_date <= %s
+				AND eddoa.meta_key = '_edd_payment_meta'
+				",
+				$sale_start_date,
+				$sale_end_date
+			)
+		);
 
 		$cart_total = 0;
 
@@ -678,18 +692,22 @@ class SWSales_Module_EDD {
 		$start_date = $sitewide_sale->get_start_date( 'Y-m-d' ) . ' 00:00:00';
 		$end_date = $sitewide_sale->get_end_date( 'Y-m-d' ) . ' 23:59:59';
 				
-		$query_data = $wpdb->get_results(
-			"
-			SELECT DATE_FORMAT(p.post_date, '%Y-%m-%d') as date, eddoa.meta_value as value
-				FROM {$wpdb->prefix}posts as p
-			INNER JOIN {$wpdb->prefix}postmeta as eddoa
-				ON p.ID = eddoa.post_id
-			WHERE p.post_type = 'edd_payment'
-				AND p.post_status = 'publish' 
-				AND p.post_date >= '$start_date' 
-				AND p.post_date <= '$end_date' 
-				AND eddoa.meta_key = '_edd_payment_meta' 					
-			"
+		$query_data = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report query over legacy Easy Digital Downloads payments; EDD has no API for this query.
+			$wpdb->prepare(
+				"
+				SELECT DATE_FORMAT(p.post_date, '%%Y-%%m-%%d') as date, eddoa.meta_value as value
+					FROM {$wpdb->prefix}posts as p
+				INNER JOIN {$wpdb->prefix}postmeta as eddoa
+					ON p.ID = eddoa.post_id
+				WHERE p.post_type = 'edd_payment'
+					AND p.post_status = 'publish'
+					AND p.post_date >= %s
+					AND p.post_date <= %s
+					AND eddoa.meta_key = '_edd_payment_meta'
+				",
+				$start_date,
+				$end_date
+			)
 		);
 
 		$daily_revenue = array();
@@ -764,15 +782,21 @@ class SWSales_Module_EDD {
 		$sale_start_date = $sitewide_sale->get_start_date('Y-m-d H:i:s');
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
 
-		$total_rev = $wpdb->get_var( "
-			SELECT DISTINCT SUM(p.total)
-			FROM {$wpdb->prefix}edd_orders as p
-			INNER JOIN {$wpdb->prefix}edd_order_adjustments as pm ON p.id = pm.object_id
-			WHERE p.type = 'sale'
-			AND p.status = 'complete'
-			AND p.date_completed >= '{$sale_start_date}'
-			AND p.date_completed <= '{$sale_end_date}'
-		" );
+		$total_rev = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over Easy Digital Downloads orders; EDD has no API for this query.
+			$wpdb->prepare(
+				"
+				SELECT DISTINCT SUM(p.total)
+				FROM {$wpdb->prefix}edd_orders as p
+				INNER JOIN {$wpdb->prefix}edd_order_adjustments as pm ON p.id = pm.object_id
+				WHERE p.type = 'sale'
+				AND p.status = 'complete'
+				AND p.date_completed >= %s
+				AND p.date_completed <= %s
+				",
+				$sale_start_date,
+				$sale_end_date
+			)
+		);
 
 		return $format_price ?  wp_strip_all_tags( edd_currency_filter( edd_format_amount( $total_rev ) ) ) : $total_rev;
 	}

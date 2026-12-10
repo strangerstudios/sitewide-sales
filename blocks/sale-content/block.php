@@ -64,8 +64,8 @@ function render_dynamic_block( $attributes, $content ) {
 	$sale_period = $sitewide_sale->get_time_period();
 
 	// Allow admins to preview the sale period using a URL attribute.
-	if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_time_period'] ) ) {
-		$sale_period = $_REQUEST['swsales_preview_time_period'];
+	if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_time_period'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+		$sale_period = sanitize_text_field( wp_unslash( $_REQUEST['swsales_preview_time_period'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 	}
 
 	/**

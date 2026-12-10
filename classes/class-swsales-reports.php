@@ -75,12 +75,12 @@ class SWSales_Reports {
 
 				// Choose sale to show.
 				$sales_to_show = array();
-				if ( isset( $_REQUEST['sitewide_sale'] ) ) {
-					if ( ! is_array( $_REQUEST['sitewide_sale'] ) ) {
-						$_REQUEST['sitewide_sale'] = array( $_REQUEST['sitewide_sale'] ); // Sanitized below.
+				if ( isset( $_REQUEST['sitewide_sale'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only report filter on a manage_options page.
+					if ( ! is_array( $_REQUEST['sitewide_sale'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only report filter on a manage_options page.
+						$_REQUEST['sitewide_sale'] = array( $_REQUEST['sitewide_sale'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only report filter; each value is cast with (int) below.
 					}
 
-					foreach ($_REQUEST['sitewide_sale'] as $key => $value) {
+					foreach ($_REQUEST['sitewide_sale'] as $key => $value) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only report filter; each value is cast with (int) below.
 						if ( ! empty( $value ) ) {
 							$sales_to_show[] = SWSales_Sitewide_Sale::get_sitewide_sale( (int)$value );
 						}
@@ -600,8 +600,8 @@ class SWSales_Reports {
 	 */
 	public static function enqueue_tracking_js() {
 		// If the user is an admin and the URL has a preview sale defined, return that sale as active.
-		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) {
-			$active_sitewide_sale = SWSales_Sitewide_Sale::get_sitewide_sale( intval( $_REQUEST['swsales_preview_sale_banner'] ) );
+		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_sale_banner'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+			$active_sitewide_sale = SWSales_Sitewide_Sale::get_sitewide_sale( intval( $_REQUEST['swsales_preview_sale_banner'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 			$preview              = true;
 		} else {
 			// Otherwise, try to get the current defined active sale via settings.
@@ -639,13 +639,20 @@ class SWSales_Reports {
 	 * Ajax call to update SWSales statistics
 	 */
 	public static function ajax_tracking() {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Public banner/landing page view counter that runs for logged-out visitors on cached pages; it can only increment one of two whitelisted numeric counters.
 		if ( ! isset( $_POST['sitewide_sale_id'] ) || ! isset( $_POST['report'] ) ) {
 			echo 'Missing information in request. ';
 			return;
 		}
 
 		$sitewide_sale_id    = intval( $_POST['sitewide_sale_id'] );
-		$report_to_increment = sanitize_text_field( $_POST['report'] );
+		$report_to_increment = sanitize_text_field( wp_unslash( $_POST['report'] ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		// Only count views for sales, never for other posts.
+		if ( 'sitewide_sale' !== get_post_type( $sitewide_sale_id ) ) {
+			echo 'Invalid Sitewide Sale. ';
+			return;
+		}
 		$valid_reports       = array( 'swsales_banner_impressions', 'swsales_landing_page_visits' );
 		if ( in_array( $report_to_increment, $valid_reports, true ) ) {
 			$old_report_val = get_post_meta( $sitewide_sale_id, $report_to_increment, true );

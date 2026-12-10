@@ -37,9 +37,9 @@ class SWSales_License{
         <div class="wrap sitewide_sales_admin">
             <div class="swsales-wrap">
 			<?php
-				if ( ! empty( $_REQUEST['swsales-verify-submit'] ) && wp_verify_nonce( $_POST['swsales-key-nonce'], 'swsales-key-nonce' ) ) {
+				if ( ! empty( $_REQUEST['swsales-verify-submit'] ) && isset( $_POST['swsales-key-nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['swsales-key-nonce'] ) ), 'swsales-key-nonce' ) ) {
                 
-					$key = preg_replace("/[^a-zA-Z0-9]/", "", $_REQUEST['swsales-license-key']);
+					$key = preg_replace("/[^a-zA-Z0-9]/", "", isset( $_REQUEST['swsales-license-key'] ) ? wp_unslash( $_REQUEST['swsales-license-key'] ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- preg_replace() strips everything but letters and numbers.
 
 					delete_option( 'swsales_license_key' );
 

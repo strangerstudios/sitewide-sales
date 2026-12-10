@@ -60,8 +60,8 @@ class SWSales_Landing_Pages {
 		$sale_period = $sitewide_sale->get_time_period();
 
 		// Allow admins to preview the sale period using a URL attribute.
-		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_time_period'] ) ) {
-			$sale_period = $_REQUEST['swsales_preview_time_period'];
+		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_time_period'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+			$sale_period = sanitize_text_field( wp_unslash( $_REQUEST['swsales_preview_time_period'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 		}
 
 		// Our return string.
@@ -219,8 +219,8 @@ class SWSales_Landing_Pages {
 			$sale_period = $sitewide_sale->get_time_period();
 
 			// Allow admins to preview the sale period using a URL attribute.
-			if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_time_period'] ) ) {
-				$sale_period = $_REQUEST['swsales_preview_time_period'];
+			if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_time_period'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+				$sale_period = sanitize_text_field( wp_unslash( $_REQUEST['swsales_preview_time_period'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 			}
 
 			// Our return string.
@@ -288,10 +288,10 @@ class SWSales_Landing_Pages {
 	 * Register meta box(es).
 	 */
 	public static function add_edit_swsales_metabox() {
-		if ( empty( $_REQUEST['post'] ) ) {
+		if ( empty( $_REQUEST['post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; the post ID of the edit screen being loaded.
 			return;
 		}
-		$post_id = $_REQUEST['post'];
+		$post_id = intval( $_REQUEST['post'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; the post ID of the edit screen being loaded.
 		if ( ! empty( get_post_meta( $post_id, 'swsales_sitewide_sale_id', true ) ) ) {
 			add_meta_box( 'swsales_edit_sitewide_sale', __( 'Sitewide Sale Landing Page', 'sitewide-sales' ), array( __CLASS__, 'edit_swsales_metabox_content' ), 'page', 'side', 'high' );
 		}

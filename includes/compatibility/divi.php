@@ -5,11 +5,15 @@
  * @since 1.3.0
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class SWSalesDivi {
 
 	function __construct() {
 
-		if ( empty( $_GET['page'] ) || 'et_divi_role_editor' !== $_GET['page'] ) {
+		if ( empty( $_GET['page'] ) || 'et_divi_role_editor' !== $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check of the current admin screen.
 			add_filter( 'et_builder_get_parent_modules', array( __CLASS__, 'toggle' ) );
 			add_filter( 'et_pb_module_content', array( __CLASS__, 'restrict_content' ), 10, 4 );
 			add_filter( 'et_pb_all_fields_unprocessed_et_pb_row', array( __CLASS__, 'row_settings' ) );
@@ -107,8 +111,8 @@ class SWSalesDivi {
 		$sale_period = $sitewide_sale->get_time_period();
 
 		// Allow admins to preview the sale period using a URL attribute.
-		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_time_period'] ) ) {
-			$sale_period = $_REQUEST['swsales_preview_time_period'];
+		if ( current_user_can( 'administrator' ) && isset( $_REQUEST['swsales_preview_time_period'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag; gated by the capability check on this line.
+			$sale_period = sanitize_text_field( wp_unslash( $_REQUEST['swsales_preview_time_period'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin preview flag.
 		}
 
 		// If the builder's setting for period does not match the sale period, set to false.

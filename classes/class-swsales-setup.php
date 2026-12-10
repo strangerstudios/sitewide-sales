@@ -72,7 +72,7 @@ class SWSales_Setup {
 	 */
 	public static function has_sitewide_sales() {
 		global $wpdb;
-		$sale_id = $wpdb->get_var(
+		$sale_id = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Static query with no variable input; must reflect current data.
 			"SELECT *
 									FROM $wpdb->posts
 									WHERE post_type = 'sitewide_sale'
@@ -98,7 +98,7 @@ class SWSales_Setup {
 				<p>
 				<?php
 					global $wpdb;
-					$has_swsales_post = $wpdb->get_var( "SELECT ID FROM $wpdb->posts WHERE post_type = 'sitewide_sale' LIMIT 1" );
+					$has_swsales_post = $wpdb->get_var( "SELECT ID FROM $wpdb->posts WHERE post_type = 'sitewide_sale' LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Static query with no variable input; must reflect current data.
 				if ( $has_swsales_post ) {
 					/* Translators: %s Link to Sitewide Sales edit Sitewide Sale CPT. */
 					echo wp_kses_post(
