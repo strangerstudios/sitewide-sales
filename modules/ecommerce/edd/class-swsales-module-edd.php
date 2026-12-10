@@ -438,17 +438,24 @@ class SWSales_Module_EDD {
 		$sale_start_date = $sitewide_sale->get_start_date('Y-m-d H:i:s');
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
 		
-		$conversion_count = $wpdb->get_var( "
-			SELECT COUNT(*)
-			FROM {$wpdb->prefix}edd_orders as p
-			INNER JOIN {$wpdb->prefix}edd_order_adjustments as eddoa ON p.id = eddoa.object_id
-			WHERE p.type = 'sale'
-			AND p.status = 'complete'
-			AND p.date_completed >= '{$sale_start_date}'
-			AND p.date_completed <= '{$sale_end_date}'
-			AND upper(eddoa.description) = upper('{$coupon_code->code}')
-			AND eddoa.type = 'discount'
-		" );
+		$conversion_count = $wpdb->get_var(
+			$wpdb->prepare(
+				"
+				SELECT COUNT(*)
+				FROM {$wpdb->prefix}edd_orders as p
+				INNER JOIN {$wpdb->prefix}edd_order_adjustments as eddoa ON p.id = eddoa.object_id
+				WHERE p.type = 'sale'
+				AND p.status = 'complete'
+				AND p.date_completed >= %s
+				AND p.date_completed <= %s
+				AND upper(eddoa.description) = upper(%s)
+				AND eddoa.type = 'discount'
+				",
+				$sale_start_date,
+				$sale_end_date,
+				$coupon_code->code
+			)
+		);
 
 		return strval( $conversion_count );
 	}
@@ -472,17 +479,24 @@ class SWSales_Module_EDD {
 		$coupon_id   = $sitewide_sale->get_meta_value( 'swsales_edd_coupon_id', null );
 		$coupon_code = new \EDD_Discount( $coupon_id );
 
-		$sale_revenue = $wpdb->get_var( "
-			SELECT DISTINCT SUM(p.total)
-			FROM {$wpdb->prefix}edd_orders as p
-			INNER JOIN {$wpdb->prefix}edd_order_adjustments as eddoa ON p.id = eddoa.object_id			
-			WHERE p.type = 'sale'
-			AND p.status = 'complete' 
-			AND p.date_completed >= '{$sale_start_date}' 
-			AND p.date_completed <= '{$sale_end_date}' 
-			AND eddoa.description = '{$coupon_code->code}' 
-			AND eddoa.type = 'discount'
-		" );
+		$sale_revenue = $wpdb->get_var(
+			$wpdb->prepare(
+				"
+				SELECT DISTINCT SUM(p.total)
+				FROM {$wpdb->prefix}edd_orders as p
+				INNER JOIN {$wpdb->prefix}edd_order_adjustments as eddoa ON p.id = eddoa.object_id
+				WHERE p.type = 'sale'
+				AND p.status = 'complete'
+				AND p.date_completed >= %s
+				AND p.date_completed <= %s
+				AND eddoa.description = %s
+				AND eddoa.type = 'discount'
+				",
+				$sale_start_date,
+				$sale_end_date,
+				$coupon_code->code
+			)
+		);
 
 		return $format_price ?  wp_strip_all_tags( edd_currency_filter( edd_format_amount( $sale_revenue ) ) ) : $sale_revenue;
 	}
