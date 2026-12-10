@@ -269,9 +269,7 @@ class SWSales_Reports {
 							</div>
 							<div class="swsales_reports-sale-value-description">
 								<?php
-									printf(
-										wp_kses_post( apply_filters( 'swsales_checkout_conversions_title', __( 'Checkout Conversions', 'sitewide-sales' ), $sitewide_sale ) )
-									);
+									echo wp_kses_post( apply_filters( 'swsales_checkout_conversions_title', __( 'Checkout Conversions', 'sitewide-sales' ), $sitewide_sale ) );
 								?>
 							</div>
 						</td>
