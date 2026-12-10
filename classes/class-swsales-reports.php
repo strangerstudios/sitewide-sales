@@ -648,6 +648,11 @@ class SWSales_Reports {
 		$sitewide_sale_id    = intval( $_POST['sitewide_sale_id'] );
 		$report_to_increment = sanitize_text_field( wp_unslash( $_POST['report'] ) );
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		// Only count views for sales, never for other posts.
+		if ( 'sitewide_sale' !== get_post_type( $sitewide_sale_id ) ) {
+			echo 'Invalid Sitewide Sale. ';
+			return;
+		}
 		$valid_reports       = array( 'swsales_banner_impressions', 'swsales_landing_page_visits' );
 		if ( in_array( $report_to_increment, $valid_reports, true ) ) {
 			$old_report_val = get_post_meta( $sitewide_sale_id, $report_to_increment, true );
