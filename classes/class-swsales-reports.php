@@ -261,7 +261,8 @@ class SWSales_Reports {
 						<td>
 							<div class="swsales_reports-sale-value">
 								<?php
-									echo esc_html( number_format_i18n( $sitewide_sale->get_checkout_conversions() ) );
+									$checkout_conversions = $sitewide_sale->get_checkout_conversions();
+									echo esc_html( is_numeric( $checkout_conversions ) ? number_format_i18n( $checkout_conversions ) : $checkout_conversions );
 									if ( ! empty( $diff_rate ) ) {
 										echo $diff_rate['checkout_conversions']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 									}
