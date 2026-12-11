@@ -143,7 +143,7 @@ class SWSales_Sitewide_Sale {
 	 * this page set as its landing page, so a page left over from a previous
 	 * landing page setting is not treated as a landing page.
 	 *
-	 * @since TBD
+	 * @since 1.4.8
 	 *
 	 * @param int $landing_page_id The page ID to check.
 	 * @return int The Sitewide Sale ID, or 0 if this page is not a landing page.

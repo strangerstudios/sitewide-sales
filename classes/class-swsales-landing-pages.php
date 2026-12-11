@@ -29,7 +29,7 @@ class SWSales_Landing_Pages {
 	 * The key is set when a sale chooses its landing page. Protecting it keeps users
 	 * from adding it to their own posts as a custom field.
 	 *
-	 * @since TBD
+	 * @since 1.4.8
 	 *
 	 * @param bool   $protected Whether the key is protected.
 	 * @param string $meta_key  The meta key.
