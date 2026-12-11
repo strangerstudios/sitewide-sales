@@ -154,6 +154,11 @@ class SWSales_Sitewide_Sale {
 			return 0;
 		}
 
+		// Make sure the ID is a Sitewide Sale.
+		if ( 'sitewide_sale' !== get_post_type( $sitewide_sale_id ) ) {
+			return 0;
+		}
+
 		// Make sure the sale still points back to this page.
 		if ( (int) get_post_meta( $sitewide_sale_id, 'swsales_landing_page_post_id', true ) !== (int) $landing_page_id ) {
 			return 0;
