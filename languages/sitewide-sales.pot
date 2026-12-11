@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Stranger Studios <info@strangerstudios.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-10T17:27:49+00:00\n"
-"Project-Id-Version: Sitewide Sales 1.4.7\n"
+"POT-Creation-Date: 2026-12-11T16:34:38+00:00\n"
+"Project-Id-Version: Sitewide Sales 1.4.8\n"
 "Report-Msgid-Bugs-To: info@strangerstudios.com\n"
 "X-Domain: sitewide-sales\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -108,50 +108,50 @@ msgstr ""
 msgid "View Support Options &raquo;"
 msgstr ""
 
-#: classes/class-swsales-landing-pages.php:142
+#: classes/class-swsales-landing-pages.php:162
 #: blocks/countdown-timer/block.js:91
 msgid "Days"
 msgstr ""
 
-#: classes/class-swsales-landing-pages.php:143
+#: classes/class-swsales-landing-pages.php:163
 #: blocks/countdown-timer/block.js:97
 msgid "Hours"
 msgstr ""
 
-#: classes/class-swsales-landing-pages.php:144
+#: classes/class-swsales-landing-pages.php:164
 #: blocks/countdown-timer/block.js:103
 msgid "Minutes"
 msgstr ""
 
-#: classes/class-swsales-landing-pages.php:145
+#: classes/class-swsales-landing-pages.php:165
 #: blocks/countdown-timer/block.js:109
 msgid "Seconds"
 msgstr ""
 
 #. translators: %s: Edit Sitewide Sale link
-#: classes/class-swsales-landing-pages.php:165
+#: classes/class-swsales-landing-pages.php:185
 #, php-format
 msgid "This is a Sitewide Sale Landing Page. %s"
 msgstr ""
 
-#: classes/class-swsales-landing-pages.php:166
+#: classes/class-swsales-landing-pages.php:186
 msgid "Edit the Sitewide Sale"
 msgstr ""
 
-#: classes/class-swsales-landing-pages.php:259
-#: classes/class-swsales-landing-pages.php:296
-#: classes/class-swsales-metaboxes.php:870
+#: classes/class-swsales-landing-pages.php:279
+#: classes/class-swsales-landing-pages.php:316
+#: classes/class-swsales-metaboxes.php:878
 msgid "Sitewide Sale Landing Page"
 msgstr ""
 
-#: classes/class-swsales-landing-pages.php:279
-#: classes/class-swsales-landing-pages.php:280
-#: classes/class-swsales-landing-pages.php:312
+#: classes/class-swsales-landing-pages.php:299
+#: classes/class-swsales-landing-pages.php:300
+#: classes/class-swsales-landing-pages.php:332
 #: classes/class-swsales-post-types.php:43
 msgid "Edit Sitewide Sale"
 msgstr ""
 
-#: classes/class-swsales-landing-pages.php:308
+#: classes/class-swsales-landing-pages.php:328
 msgid "Use the Sale Content block or Sale Period Visibility setting to display content before, during, and after the sale on this landing page."
 msgstr ""
 
@@ -197,8 +197,8 @@ msgid "View Support License Options &raquo;"
 msgstr ""
 
 #: classes/class-swsales-metaboxes.php:48
-#: classes/class-swsales-metaboxes.php:497
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:241
+#: classes/class-swsales-metaboxes.php:496
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:242
 msgid "Draft"
 msgstr ""
 
@@ -225,7 +225,7 @@ msgid "Sale Banner"
 msgstr ""
 
 #: classes/class-swsales-metaboxes.php:117
-#: classes/class-swsales-metaboxes.php:484
+#: classes/class-swsales-metaboxes.php:483
 #: classes/class-swsales-post-types.php:104
 msgid "Landing Page"
 msgstr ""
@@ -238,7 +238,7 @@ msgstr ""
 #: classes/class-swsales-metaboxes.php:276
 #: classes/class-swsales-metaboxes.php:365
 #: classes/class-swsales-metaboxes.php:465
-#: classes/class-swsales-metaboxes.php:658
+#: classes/class-swsales-metaboxes.php:657
 msgid "Save All Settings"
 msgstr ""
 
@@ -325,7 +325,7 @@ msgstr ""
 
 #: classes/class-swsales-metaboxes.php:297
 #: classes/class-swsales-reports.php:112
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:233
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:234
 #: modules/ecommerce/edd/class-swsales-module-edd.php:114
 #: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:129
 #: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:246
@@ -410,108 +410,108 @@ msgstr ""
 msgid "This setting will hide the banner for users with the selected roles."
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:487
+#: classes/class-swsales-metaboxes.php:486
 msgid "- No Landing Page -"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:524
+#: classes/class-swsales-metaboxes.php:523
 msgid "edit page"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:526
+#: classes/class-swsales-metaboxes.php:525
 msgid "view page"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:528
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:261
+#: classes/class-swsales-metaboxes.php:527
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:262
 #: modules/ecommerce/edd/class-swsales-module-edd.php:151
 #: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:162
 #: modules/ecommerce/wc/class-swsales-module-wc.php:145
 msgid " or "
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:531
+#: classes/class-swsales-metaboxes.php:530
 msgid "create a new landing page"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:542
+#: classes/class-swsales-metaboxes.php:541
 msgid "Preview Landing Page"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:545
+#: classes/class-swsales-metaboxes.php:544
 msgid "Select a period to preview the landing page for this sale:"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:547
+#: classes/class-swsales-metaboxes.php:546
 msgid "Before (pre-sale)"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:549
+#: classes/class-swsales-metaboxes.php:548
 msgid "During (sale)"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:551
+#: classes/class-swsales-metaboxes.php:550
 msgid "After (post-sale)"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:576
+#: classes/class-swsales-metaboxes.php:575
 msgid "Edit your landing page to insert content shown before, during, or after the sale. Use the <strong>Sale Content Block</strong> to insert content in grouped sections or the <strong>Sale Period Visibility</strong> setting to toggle visibility on individual block groups."
 msgstr ""
 
 #. translators: Strings here are button open and close tags.
-#: classes/class-swsales-metaboxes.php:580
+#: classes/class-swsales-metaboxes.php:579
 #, php-format
 msgid "Or, use the [sitewide_sales] shortcode on your page and %1$sthe legacy fields here to create a basic landing page%2$s."
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:588
+#: classes/class-swsales-metaboxes.php:587
 msgid "Landing Page Template"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:591
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:300
+#: classes/class-swsales-metaboxes.php:590
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:301
 msgid "None"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:612
+#: classes/class-swsales-metaboxes.php:611
 msgid "Pre-Sale Content"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:620
+#: classes/class-swsales-metaboxes.php:619
 #: blocks/sale-content/block.js:29
 msgid "Sale Content"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:628
+#: classes/class-swsales-metaboxes.php:627
 msgid "Post-Sale Content"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:671
+#: classes/class-swsales-metaboxes.php:670
 msgid "View Detailed Sale Report"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:732
+#: classes/class-swsales-metaboxes.php:731
 msgid "Sitewide Sale"
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:846
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:361
+#: classes/class-swsales-metaboxes.php:854
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:362
 #: modules/ecommerce/edd/class-swsales-module-edd.php:208
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:590
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:600
 #: modules/ecommerce/wc/class-swsales-module-wc.php:202
 msgid "No sitewide sale ID given. Try doing it manually."
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:859
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:374
+#: classes/class-swsales-metaboxes.php:867
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:375
 #: modules/ecommerce/edd/class-swsales-module-edd.php:221
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:603
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:613
 #: modules/ecommerce/wc/class-swsales-module-wc.php:215
 msgid "You do not have permission to edit this sitewide sale."
 msgstr ""
 
-#: classes/class-swsales-metaboxes.php:886
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:400
+#: classes/class-swsales-metaboxes.php:894
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:401
 msgid "Error inserting post. Try doing it manually."
 msgstr ""
 
@@ -786,7 +786,7 @@ msgstr ""
 msgid "Support"
 msgstr ""
 
-#: classes/class-swsales-sitewide-sale.php:177
+#: classes/class-swsales-sitewide-sale.php:208
 msgid "(no title)"
 msgstr ""
 
@@ -873,6 +873,8 @@ msgid "More Info"
 msgstr ""
 
 #: includes/license.php:181
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:140
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:148
 msgid "Dismiss"
 msgstr ""
 
@@ -902,119 +904,119 @@ msgstr ""
 msgid "You must enter a valid Sitewide Sales License Key under Sitewide Sales > License to update this plugin."
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:192
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:227
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:193
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:228
 msgid "Reusable Block"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:249
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:250
 msgid "No Blocks Found"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:258
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:259
 msgid "edit block"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:259
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:260
 msgid "save and preview"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:264
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:265
 msgid "create a new reusable block"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:269
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:281
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:270
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:282
 msgid "Banner Location"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:335
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:485
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:336
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:486
 msgid "Bottom Right of Site"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:339
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:497
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:340
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:498
 msgid "Bottom of Site"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:343
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:512
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:344
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:513
 msgid "Top of Site"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:385
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:386
 msgid "Sitewide Sale Reusable Block Banner"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:421
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:422
 msgid "Sale Banners"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:429
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:430
 msgid "Fancy Coupon Banner"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:430
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:441
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:431
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:442
 msgctxt "Block pattern description"
 msgid "Sale callout with bright background, coupon code highlight, and a button to start shopping."
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:440
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:441
 msgid "Fancy Coupon Popup"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:451
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:452
 msgid "Gradient Banner"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:452
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:453
 msgctxt "Block pattern description"
 msgid "Sale callout with gradient background, heading, text, and a call-to-action button displayed in two lines, vertically aligned."
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:462
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:463
 msgid "Gradient Popup"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:463
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:464
 msgctxt "Block pattern description"
 msgid "Sale callout with gradient background, heading, text, and a call-to-action button stacked for a popup display."
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:473
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:474
 msgid "Clean Banner"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:474
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:475
 msgctxt "Block pattern description"
 msgid "Simple sale banner with light background and black text, and a call-to-action link."
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:484
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:485
 msgid "Clean Popup"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:485
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:486
 msgctxt "Block pattern description"
 msgid "Simple sale popup with light background and black text, and a call-to-action link."
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:495
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:496
 msgid "Dark Mode Banner"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:496
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:497
 msgctxt "Block pattern description"
 msgid "Inverted banner with a calendar emoji, dark background, light text, and a red CTA button."
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:506
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:507
 msgid "Dark Mode Popup"
 msgstr ""
 
-#: modules/banner/blocks/class-swsales-banner-module-blocks.php:507
+#: modules/banner/blocks/class-swsales-banner-module-blocks.php:508
 msgctxt "Block pattern description"
 msgid "Inverted popup with a calendar emoji, dark background, light text, and a red CTA button."
 msgstr ""
@@ -1027,59 +1029,59 @@ msgstr ""
 msgid "Select a Popup Maker popup to use for this sale."
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:253
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:254
 msgid "Custom Banner"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:292
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:293
 msgid "Save and Preview"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:293
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:294
 msgid "Optionally display a banner, which you can customize using additional settings below, to advertise your sale."
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:297
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:298
 msgid "Banner Template"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:310
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:311
 msgid "Banner Title"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:313
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:314
 msgid "A brief title for your sale, such as the holiday or purpose of the sale. (i.e. \"Limited Time Offer\")"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:317
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:318
 msgid "Banner Text"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:320
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:321
 msgid "A brief message about your sale. (i.e. \"Save 50% on membership through December.\")"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:324
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:325
 msgid "Button Text"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:327
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:328
 msgid "The text displayed on the button of your banner that links to the Landing Page. If you do not set a landing page, no button will be shown."
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:334
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:335
 msgid "+ Add custom banner CSS"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:339
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:340
 msgid "Custom Banner CSS"
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:342
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:343
 msgid "Optional. Use this area to add custom styles to modify the banner appearance."
 msgstr ""
 
-#: modules/banner/swsales/class-swsales-banner-module-swsales.php:344
+#: modules/banner/swsales/class-swsales-banner-module-swsales.php:345
 msgid "Use these selectors to alter the appearance of your banners."
 msgstr ""
 
@@ -1330,41 +1332,41 @@ msgid "Using the [pmpro_checkout] shortcode on your Landing Page will display a 
 msgstr ""
 
 #. translators: %d Number of Sitewide Sales migrated.
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:295
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:300
 #, php-format
 msgid "Successfully migrated %d Sitewide Sale from the Sitewide Sales Add On for Paid Memberships Pro."
 msgid_plural "Successfully migrated %d Sitewide Sales from the Sitewide Sales Add On for Paid Memberships Pro."
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:325
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:355
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:330
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:360
 msgid "Migrate Your Previous Sales Data"
 msgstr ""
 
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:326
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:356
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:331
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:361
 msgid "We have detected data from the Sitewide Sales Add On for Paid Memberships Pro. You can migrate this data into the new Sitewide Sales plugin and maintain access to previous sales, settings, and reports. The database migration process will attempt to run in a single process, so please be patient."
 msgstr ""
 
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:330
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:335
 msgid "Migrate PMPro Sitewide Sales Data"
 msgstr ""
 
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:333
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:338
 msgid "Dismiss This Notice"
 msgstr ""
 
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:360
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:365
 msgid "Migrate PMPro Sitewide Sales Data &raquo;"
 msgstr ""
 
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:631
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:641
 msgid "Error inserting discount code. Try doing it manually."
 msgstr ""
 
 #. Translators: 1: Discount code URL, 2: Discount code.
-#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:975
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:985
 #, php-format
 msgid "Checkouts using <a href=\"%1$s\">%2$s</a>"
 msgstr ""
