@@ -69,7 +69,7 @@ class SWSales_Landing_Pages {
 			}
 		} else {
 			// Get the Sitewide Sale associated with this post.
-			$sitewide_sale_id = get_post_meta( get_queried_object_id(), 'swsales_sitewide_sale_id', true );
+			$sitewide_sale_id = SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( get_queried_object_id() );
 			$sale_found = $sitewide_sale->load_sitewide_sale( $sitewide_sale_id );
 			if ( ! $sale_found ) {
 				return '';
@@ -129,7 +129,7 @@ class SWSales_Landing_Pages {
 			}
 		} else {
 			// Get the Sitewide Sale associated with this post.
-			$sitewide_sale_id = get_post_meta( get_queried_object_id(), 'swsales_sitewide_sale_id', true );
+			$sitewide_sale_id = SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( get_queried_object_id() );
 			if ( empty( $sitewide_sale_id ) ) {
 				// Fall back to current active sale.
 				$options = SWSales_Settings::get_options();
@@ -177,7 +177,7 @@ class SWSales_Landing_Pages {
 	public static function add_edit_form_after_title( $post ) {
 
 		// Check if this post has an associated Sitewide Sale.
-		$sitewide_sale_id = get_post_meta( $post->ID, 'swsales_sitewide_sale_id', true );
+		$sitewide_sale_id = SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( $post->ID );
 
 		if ( ! empty( $sitewide_sale_id ) ) {
 			echo '<div id="message" class="notice notice-info inline"><p>' . sprintf(
@@ -196,7 +196,7 @@ class SWSales_Landing_Pages {
 	public static function add_body_class( $classes ) {
 
 		// See if any Sitewide Sale CPTs have this post ID set as the Landing Page.
-		$sitewide_sale_id = get_post_meta( get_queried_object_id(), 'swsales_sitewide_sale_id', true );
+		$sitewide_sale_id = SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( get_queried_object_id() );
 
 		if ( ! empty( $sitewide_sale_id ) ) {
 			// This is a landing page, add the custom class.
@@ -217,7 +217,7 @@ class SWSales_Landing_Pages {
 	 */
 	public static function the_content( $content ) {
 		// See if any Sitewide Sale CPTs have this post ID set as the Landing Page.
-		$sitewide_sale_id = get_post_meta( get_queried_object_id(), 'swsales_sitewide_sale_id', true );
+		$sitewide_sale_id = SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( get_queried_object_id() );
 
 		// This isn't a landing page, return the content.
 		if ( empty( $sitewide_sale_id ) ) {
@@ -273,7 +273,7 @@ class SWSales_Landing_Pages {
 	 */
 	public static function add_display_post_states( $post_states, $post ) {
 		// Check if this post has an associated Sitewide Sale.
-		$sitewide_sale_id = get_post_meta( $post->ID, 'swsales_sitewide_sale_id', true );
+		$sitewide_sale_id = SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( $post->ID );
 
 		if ( ! empty( $sitewide_sale_id ) ) {
 			$post_states['swsales_landing_page'] = __( 'Sitewide Sale Landing Page', 'sitewide-sales' );
@@ -290,7 +290,7 @@ class SWSales_Landing_Pages {
 	 */
 	public static function add_page_row_actions( $actions, $post ) {
 		// Check if this post has an associated Sitewide Sale.
-		$sitewide_sale_id = get_post_meta( $post->ID, 'swsales_sitewide_sale_id', true );
+		$sitewide_sale_id = SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( $post->ID );
 
 		if ( ! empty( $sitewide_sale_id ) ) {
 			$actions['swsales_edit_sale'] = sprintf(
@@ -312,7 +312,7 @@ class SWSales_Landing_Pages {
 			return;
 		}
 		$post_id = intval( $_REQUEST['post'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only; the post ID of the edit screen being loaded.
-		if ( ! empty( get_post_meta( $post_id, 'swsales_sitewide_sale_id', true ) ) ) {
+		if ( ! empty( SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( $post_id ) ) ) {
 			add_meta_box( 'swsales_edit_sitewide_sale', __( 'Sitewide Sale Landing Page', 'sitewide-sales' ), array( __CLASS__, 'edit_swsales_metabox_content' ), 'page', 'side', 'high' );
 		}
 	}
@@ -329,7 +329,7 @@ class SWSales_Landing_Pages {
 	</p>
 	</br>
 	<p>
-		<?php printf( "<a href='%s' target='_blank'>" . esc_html__( 'Edit Sitewide Sale', 'sitewide-sales' ) . '</a>', esc_url( get_edit_post_link( get_post_meta( $post->ID, 'swsales_sitewide_sale_id', true ) ) ) ); ?>
+		<?php printf( "<a href='%s' target='_blank'>" . esc_html__( 'Edit Sitewide Sale', 'sitewide-sales' ) . '</a>', esc_url( get_edit_post_link( SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( $post->ID ) ) ) ); ?>
 	</p>
 		<?php
 	}

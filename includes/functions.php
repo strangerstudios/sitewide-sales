@@ -31,7 +31,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 }
 	 
 	 // See if any Sitewide Sale CPTs have this post ID set as the Landing Page.
-	 $sitewide_sale_id = get_post_meta( $post_id, 'swsales_sitewide_sale_id', true );
+	 $sitewide_sale_id = \Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( $post_id );
 
 	 // Return false if not a landing page.
 	 if ( empty( $sitewide_sale_id ) ) {

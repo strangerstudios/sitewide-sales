@@ -477,7 +477,6 @@ class SWSales_MetaBoxes {
 		$current_page = $cur_sale->get_landing_page_post_id();
 		$landing_template = $cur_sale->get_landing_page_template();
 		?>
-		<input type="hidden" id="swsales_old_landing_page_post_id" name="swsales_old_landing_page_post_id" value="<?php echo esc_attr( $current_page ); ?>" />
 		<table class="form-table">
 			<tbody>
 				<tr>
@@ -757,12 +756,21 @@ class SWSales_MetaBoxes {
 			update_post_meta( $post_id, 'swsales_automatic_discount', sanitize_text_field( $_POST['swsales_automatic_discount'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- update_post_meta() expects slashed data and unslashes it itself.
 		}
 
-		if ( ! empty( $_POST['swsales_landing_page_post_id'] ) ) {
-			update_post_meta( $post_id, 'swsales_landing_page_post_id', intval( $_POST['swsales_landing_page_post_id'] ) );
-			update_post_meta( intval( $_POST['swsales_landing_page_post_id'] ), 'swsales_sitewide_sale_id', $post_id );
-		} elseif ( isset( $_POST['swsales_landing_page_post_id'] ) ) {
-			update_post_meta( $post_id, 'swsales_landing_page_post_id', false );
-			delete_post_meta( intval( $_REQUEST['swsales_old_landing_page_post_id'] ), 'swsales_sitewide_sale_id' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotValidated -- A missing value casts to 0, which delete_post_meta() rejects.
+		if ( isset( $_POST['swsales_landing_page_post_id'] ) ) {
+			$old_landing_page_post_id = intval( get_post_meta( $post_id, 'swsales_landing_page_post_id', true ) );
+			$new_landing_page_post_id = intval( $_POST['swsales_landing_page_post_id'] );
+
+			// If the landing page changed, unlink the old page from this sale.
+			if ( ! empty( $old_landing_page_post_id ) && $old_landing_page_post_id !== $new_landing_page_post_id ) {
+				delete_post_meta( $old_landing_page_post_id, 'swsales_sitewide_sale_id', $post_id );
+			}
+
+			if ( ! empty( $new_landing_page_post_id ) ) {
+				update_post_meta( $post_id, 'swsales_landing_page_post_id', $new_landing_page_post_id );
+				update_post_meta( $new_landing_page_post_id, 'swsales_sitewide_sale_id', $post_id );
+			} else {
+				update_post_meta( $post_id, 'swsales_landing_page_post_id', false );
+			}
 		}
 
 		if ( isset( $_POST['swsales_landing_page_template'] ) ) {
