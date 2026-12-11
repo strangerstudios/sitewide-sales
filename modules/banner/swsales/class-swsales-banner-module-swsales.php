@@ -309,7 +309,7 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 		<tr>
 			<th><label for="swsales_banner_title"><?php esc_html_e( 'Banner Title', 'sitewide-sales' ); ?></label></th>
 			<td>
-				<input type="text" name="swsales_banner_title" value="<?php echo wp_kses_post( $banner_info['title'] ); ?>">
+				<input type="text" name="swsales_banner_title" value="<?php echo esc_attr( $banner_info['title'] ); ?>">
 				<p class="description"><?php esc_html_e( 'A brief title for your sale, such as the holiday or purpose of the sale. (i.e. "Limited Time Offer")', 'sitewide-sales' ); ?></p>
 			</td>
 		</tr>
