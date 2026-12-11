@@ -137,7 +137,8 @@ class SWSales_Banner_Module_Blocks extends SWSales_Banner_Module {
 				$banner_location_nicename = str_replace( '_', '-', $banner_info['location'] );
 
 				// The HTML to show the banner dismiss link.
-				$banner_dismiss_link_html = '<a href="javascript:void(0);" class="swsales-dismiss" title="' . esc_attr__( 'Dismiss', 'sitewide-sales' ) . '" aria-label="' . esc_attr__( 'Dismiss', 'sitewide-sales' ) . '"></a>';
+				$dismiss_label            = esc_attr__( 'Dismiss', 'sitewide-sales' );
+				$banner_dismiss_link_html = '<a href="javascript:void(0);" class="swsales-dismiss" title="' . $dismiss_label . '" aria-label="' . $dismiss_label . '"></a>';
 
 				/**
 				 * Filter to disable or modify the banner dismiss link HTML.
