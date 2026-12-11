@@ -37,7 +37,7 @@ function is_visible( $attributes ) {
 	$is_visible = true;
 
 	// Is this post a sale landing page? If so, load the sale.
-	$sitewide_sale_id = get_post_meta( get_queried_object_id(), 'swsales_sitewide_sale_id', true );
+	$sitewide_sale_id = \Sitewide_Sales\classes\SWSales_Sitewide_Sale::get_sitewide_sale_id_for_landing_page( get_queried_object_id() );
 	if ( ! empty( $sitewide_sale_id ) ) {
 		$sitewide_sale = new \Sitewide_Sales\classes\SWSales_Sitewide_Sale();
 		$sale_found = $sitewide_sale->get_sitewide_sale( $sitewide_sale_id );

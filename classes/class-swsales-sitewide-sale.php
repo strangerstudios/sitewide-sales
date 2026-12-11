@@ -137,6 +137,32 @@ class SWSales_Sitewide_Sale {
 	}
 
 	/**
+	 * Returns the ID of the Sitewide Sale that uses a given page as its landing page.
+	 *
+	 * The page's swsales_sitewide_sale_id meta only counts if that sale still has
+	 * this page set as its landing page, so a page left over from a previous
+	 * landing page setting is not treated as a landing page.
+	 *
+	 * @since TBD
+	 *
+	 * @param int $landing_page_id The page ID to check.
+	 * @return int The Sitewide Sale ID, or 0 if this page is not a landing page.
+	 */
+	public static function get_sitewide_sale_id_for_landing_page( $landing_page_id ) {
+		$sitewide_sale_id = (int) get_post_meta( $landing_page_id, 'swsales_sitewide_sale_id', true );
+		if ( empty( $sitewide_sale_id ) || empty( $landing_page_id ) ) {
+			return 0;
+		}
+
+		// Make sure the sale still points back to this page.
+		if ( (int) get_post_meta( $sitewide_sale_id, 'swsales_landing_page_post_id', true ) !== (int) $landing_page_id ) {
+			return 0;
+		}
+
+		return $sitewide_sale_id;
+	}
+
+	/**
 	 * Returns the SWSales_Sitewide_Sale object for a given landing page ID
 	 *
 	 * @param int $landing_page_id to get Sitewide Sale for.
@@ -146,7 +172,7 @@ class SWSales_Sitewide_Sale {
 		static $swsales_sitewide_sales = array();
 
 		if ( ! isset( $swsales_sitewide_sales[ $landing_page_id ] ) ) {
-			$sitewide_sale_id                           = get_post_meta( $landing_page_id, 'swsales_sitewide_sale_id', true );
+			$sitewide_sale_id                           = self::get_sitewide_sale_id_for_landing_page( $landing_page_id );
 			$swsales_sitewide_sales[ $landing_page_id ] = self::get_sitewide_sale( $sitewide_sale_id );
 		}
 		return $swsales_sitewide_sales[ $landing_page_id ];
