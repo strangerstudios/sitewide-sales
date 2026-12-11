@@ -285,6 +285,11 @@ class SWSales_Module_PMPro {
 			return;
 		}
 
+		// Only admins can run the migration.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
 		if ( ! empty( $_REQUEST['swsales_pmpro_migrated_sales'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only flag used to show a success notice.
 			?>
 			<div class="notice notice-success notice-large inline">
@@ -382,6 +387,11 @@ class SWSales_Module_PMPro {
 
 		// Is URL param set to migrate PMPro data?
 		if ( empty( $_REQUEST['swsales_pmpro_migrate'] ) ) {
+			return;
+		}
+
+		// Only admins can run the migration.
+		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 		check_admin_referer( 'swsales_pmpro_migrate', 'swsales_pmpro_migrate' );
