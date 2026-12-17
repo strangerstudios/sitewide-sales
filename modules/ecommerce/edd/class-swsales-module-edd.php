@@ -345,7 +345,7 @@ class SWSales_Module_EDD {
 		// Check if we are on the landing page
 		$landing_page_post_id             = intval( $active_sitewide_sale->get_landing_page_post_id() );
 		$on_landing_page                  = ! empty( $landing_page_post_id ) && is_page( $landing_page_post_id );
-		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() );
+		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() && $active_sitewide_sale->is_running() );
 
 		// If discount code will be applied or we are on the landing page, strike prices.
 		if ( ( $on_landing_page && $should_apply_discount_on_landing ) || $active_sitewide_sale->should_apply_automatic_discount() ) {			

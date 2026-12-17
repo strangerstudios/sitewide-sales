@@ -391,7 +391,7 @@ class SWSales_Module_WC {
 		) {
 			$on_landing_page = true;
 		}
-		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() );
+		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() && $active_sitewide_sale->is_running() );
 
 		// If discount code is already applied or we are on the landing page and should apply discount...
 		if ( 
@@ -473,7 +473,7 @@ class SWSales_Module_WC {
 		) {
 			$on_landing_page = true;
 		}
-		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() );
+		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() && $active_sitewide_sale->is_running() );
 
 		// If discount code is already applied or we are on the landing page and should apply discount, show the product on sale.
 		if ( 
