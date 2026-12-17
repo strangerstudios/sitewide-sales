@@ -301,6 +301,11 @@ class SWSales_Module_EDD {
 		if ( null === $active_sitewide_sale || 'edd' !== $active_sitewide_sale->get_sale_type() || ! $active_sitewide_sale->should_apply_automatic_discount() ) {
 			return;
 		}
+
+		// EDD adds to the cart over AJAX, where is_running() doesn't check if the sale is hidden.
+		if ( $active_sitewide_sale->hide_sale() ) {
+			return;
+		}
 		
 		if( empty( EDD()->session->get( 'cart_discounts' ) ) ){
 
