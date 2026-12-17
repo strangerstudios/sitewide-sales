@@ -85,7 +85,7 @@ function swsales_landing_page_content_fancy_coupon( $content, $sitewide_sale ) {
 	$coupon = $sitewide_sale->get_coupon();
 	if ( ! empty( $coupon ) ) {
 		$content_before .= '<div class="swsales-landing-page-fancy_coupon-coupon">';
-		$content_before .= '<h3><small>' . esc_html( 'USE CODE', 'sitewide-sales' ) . '</small><br />';
+		$content_before .= '<h3><small>' . esc_html__( 'USE CODE', 'sitewide-sales' ) . '</small><br />';
 		$content_before .= esc_html( $coupon );
 		$content_before .= '</h3></div>';
 	}
