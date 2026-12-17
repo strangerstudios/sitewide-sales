@@ -137,6 +137,12 @@ class SWSales_Module_Custom {
 			return;
 		}
 
+		// Only count conversions during the sale. Don't use is_running() here, since it excludes users the sale
+		// is hidden from, and a customer's role may have just changed at checkout.
+		if ( 'sale' !== $sitewide_sale->get_time_period() ) {
+			return;
+		}
+
 		$cookie_name = 'swsale_custom_conversions_' . $sitewide_sale->get_id();
 		if ( get_permalink() === $sitewide_sale->get_meta_value( 'swsales_custom_confirmation_url', '' ) && empty( $_COOKIE[ $cookie_name ] ) ) {
 			setcookie( $cookie_name, '1', time()+60*60*24*30, COOKIEPATH, COOKIE_DOMAIN, false);

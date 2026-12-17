@@ -799,7 +799,7 @@ class SWSales_Module_PMPro {
 	/**
 	 * Filter the default discount code at checkout.
 	 *
-	 * If we are on a landing page, use the discount code for that sale. 
+	 * If we are on a landing page, use the discount code for that sale while the sale is running.
 	 */
 	public static function filter_default_discount_code( $discount_code, $level_id ) {
 		global $post, $wpdb;
@@ -808,8 +808,8 @@ class SWSales_Module_PMPro {
 		if ( ! empty( $post ) && ! empty( $post->ID ) ) {
 			// Check if this post is a landing page.
 			$sitewide_sale = classes\SWSales_Sitewide_Sale::get_sitewide_sale_for_landing_page( $post->ID );
-			if ( null !== $sitewide_sale ) {
-				// If this post has a sale with a discount code set, use it.
+			if ( null !== $sitewide_sale && $sitewide_sale->is_running() ) {
+				// If this post has a running sale with a discount code set, use it.
 				$discount_code_id = $sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id' );
 				if ( ! empty( $discount_code_id ) ) {
 					$sale_discount_code = $wpdb->get_var( "SELECT code FROM $wpdb->pmpro_discount_codes WHERE id = '" . esc_sql( $discount_code_id ) . "' LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Queries the PMPro discount codes table, which has no WordPress API or object cache layer; the ID is escaped with esc_sql() inside quotes.
