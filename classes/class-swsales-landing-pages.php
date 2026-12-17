@@ -24,19 +24,21 @@ class SWSales_Landing_Pages {
 	}
 
 	/**
-	 * Mark the meta key that links a landing page to its sale as protected.
+	 * Mark all Sitewide Sales meta keys as protected.
 	 *
-	 * The key is set when a sale chooses its landing page. Protecting it keeps users
-	 * from adding it to their own posts as a custom field.
+	 * Sale settings are sanitized when they are saved from the edit sale screen, and that screen
+	 * also links a landing page to its sale. Protecting the keys keeps users from setting
+	 * them as custom fields instead.
 	 *
 	 * @since 1.4.8
+	 * @since TBD Now protects all keys that start with swsales_.
 	 *
 	 * @param bool   $protected Whether the key is protected.
 	 * @param string $meta_key  The meta key.
 	 * @return bool
 	 */
 	public static function protect_landing_page_meta( $protected, $meta_key ) {
-		if ( 'swsales_sitewide_sale_id' === $meta_key ) {
+		if ( 0 === strpos( (string) $meta_key, 'swsales_' ) ) {
 			return true;
 		}
 		return $protected;
