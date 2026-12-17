@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Stranger Studios <info@strangerstudios.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-11T16:34:38+00:00\n"
-"Project-Id-Version: Sitewide Sales 1.4.8\n"
+"POT-Creation-Date: 2026-12-17T22:10:02+00:00\n"
+"Project-Id-Version: Sitewide Sales 1.4.9\n"
 "Report-Msgid-Bugs-To: info@strangerstudios.com\n"
 "X-Domain: sitewide-sales\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -112,24 +112,28 @@ msgstr ""
 
 #: classes/class-swsales-landing-pages.php:142
 #: classes/class-swsales-landing-pages.php:162
+#: classes/class-swsales-landing-pages.php:164
 #: blocks/countdown-timer/block.js:91
 msgid "Days"
 msgstr ""
 
 #: classes/class-swsales-landing-pages.php:143
 #: classes/class-swsales-landing-pages.php:163
+#: classes/class-swsales-landing-pages.php:165
 #: blocks/countdown-timer/block.js:97
 msgid "Hours"
 msgstr ""
 
 #: classes/class-swsales-landing-pages.php:144
 #: classes/class-swsales-landing-pages.php:164
+#: classes/class-swsales-landing-pages.php:166
 #: blocks/countdown-timer/block.js:103
 msgid "Minutes"
 msgstr ""
 
 #: classes/class-swsales-landing-pages.php:145
 #: classes/class-swsales-landing-pages.php:165
+#: classes/class-swsales-landing-pages.php:167
 #: blocks/countdown-timer/block.js:109
 msgid "Seconds"
 msgstr ""
@@ -142,6 +146,8 @@ msgstr ""
 #: classes/class-swsales-landing-pages.php:296
 #: classes/class-swsales-landing-pages.php:279
 #: classes/class-swsales-landing-pages.php:316
+#: classes/class-swsales-landing-pages.php:281
+#: classes/class-swsales-landing-pages.php:318
 #: classes/class-swsales-metaboxes.php:852
 #: classes/class-swsales-metaboxes.php:857
 #: classes/class-swsales-metaboxes.php:870
@@ -160,6 +166,9 @@ msgstr ""
 #: classes/class-swsales-landing-pages.php:299
 #: classes/class-swsales-landing-pages.php:300
 #: classes/class-swsales-landing-pages.php:332
+#: classes/class-swsales-landing-pages.php:301
+#: classes/class-swsales-landing-pages.php:302
+#: classes/class-swsales-landing-pages.php:334
 #: classes/class-swsales-post-types.php:43
 msgid "Edit Sitewide Sale"
 msgstr ""
@@ -168,6 +177,7 @@ msgstr ""
 #: classes/class-swsales-landing-pages.php:304
 #: classes/class-swsales-landing-pages.php:308
 #: classes/class-swsales-landing-pages.php:328
+#: classes/class-swsales-landing-pages.php:330
 msgid "Use the Sale Content block or Sale Period Visibility setting to display content before, during, and after the sale on this landing page."
 msgstr ""
 
@@ -1360,6 +1370,7 @@ msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:178
 #: modules/ecommerce/custom/class-swsales-module-custom.php:180
+#: modules/ecommerce/custom/class-swsales-module-custom.php:186
 msgid "N/A"
 msgstr ""
 
@@ -1367,186 +1378,224 @@ msgstr ""
 #: modules/ecommerce/custom/class-swsales-module-custom.php:317
 #: modules/ecommerce/custom/class-swsales-module-custom.php:193
 #: modules/ecommerce/custom/class-swsales-module-custom.php:319
+#: modules/ecommerce/custom/class-swsales-module-custom.php:199
+#: modules/ecommerce/custom/class-swsales-module-custom.php:325
 msgid "US Dollars (&#36;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:193
 #: modules/ecommerce/custom/class-swsales-module-custom.php:195
+#: modules/ecommerce/custom/class-swsales-module-custom.php:201
 msgid "Euros (&euro;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:198
 #: modules/ecommerce/custom/class-swsales-module-custom.php:200
+#: modules/ecommerce/custom/class-swsales-module-custom.php:206
 msgid "Pounds Sterling (&pound;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:202
 #: modules/ecommerce/custom/class-swsales-module-custom.php:204
+#: modules/ecommerce/custom/class-swsales-module-custom.php:210
 msgid "Argentine Peso (&#36;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:203
 #: modules/ecommerce/custom/class-swsales-module-custom.php:205
+#: modules/ecommerce/custom/class-swsales-module-custom.php:211
 msgid "Australian Dollars (&#36;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:205
 #: modules/ecommerce/custom/class-swsales-module-custom.php:207
+#: modules/ecommerce/custom/class-swsales-module-custom.php:213
 msgid "Brazilian Real (R&#36;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:209
 #: modules/ecommerce/custom/class-swsales-module-custom.php:211
+#: modules/ecommerce/custom/class-swsales-module-custom.php:217
 msgid "Canadian Dollars (&#36;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:210
 #: modules/ecommerce/custom/class-swsales-module-custom.php:212
+#: modules/ecommerce/custom/class-swsales-module-custom.php:218
 msgid "Chinese Yuan"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:212
 #: modules/ecommerce/custom/class-swsales-module-custom.php:214
+#: modules/ecommerce/custom/class-swsales-module-custom.php:220
 msgid "Czech Koruna"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:220
 #: modules/ecommerce/custom/class-swsales-module-custom.php:222
+#: modules/ecommerce/custom/class-swsales-module-custom.php:228
 msgid "Danish Krone"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:228
 #: modules/ecommerce/custom/class-swsales-module-custom.php:230
+#: modules/ecommerce/custom/class-swsales-module-custom.php:236
 msgid "Ghanaian Cedi (&#8373;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:232
 #: modules/ecommerce/custom/class-swsales-module-custom.php:234
+#: modules/ecommerce/custom/class-swsales-module-custom.php:240
 msgid "Hong Kong Dollar (&#36;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:233
 #: modules/ecommerce/custom/class-swsales-module-custom.php:235
+#: modules/ecommerce/custom/class-swsales-module-custom.php:241
 msgid "Hungarian Forint"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:234
 #: modules/ecommerce/custom/class-swsales-module-custom.php:236
+#: modules/ecommerce/custom/class-swsales-module-custom.php:242
 msgid "Indian Rupee"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:235
 #: modules/ecommerce/custom/class-swsales-module-custom.php:237
+#: modules/ecommerce/custom/class-swsales-module-custom.php:243
 msgid "Indonesia Rupiah"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:236
 #: modules/ecommerce/custom/class-swsales-module-custom.php:238
+#: modules/ecommerce/custom/class-swsales-module-custom.php:244
 msgid "Israeli Shekel"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:238
 #: modules/ecommerce/custom/class-swsales-module-custom.php:240
+#: modules/ecommerce/custom/class-swsales-module-custom.php:246
 msgid "Japanese Yen (&yen;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:243
 #: modules/ecommerce/custom/class-swsales-module-custom.php:245
+#: modules/ecommerce/custom/class-swsales-module-custom.php:251
 msgid "Kenyan Shilling"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:244
 #: modules/ecommerce/custom/class-swsales-module-custom.php:246
+#: modules/ecommerce/custom/class-swsales-module-custom.php:252
 msgid "Malaysian Ringgits"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:245
 #: modules/ecommerce/custom/class-swsales-module-custom.php:247
+#: modules/ecommerce/custom/class-swsales-module-custom.php:253
 msgid "Mexican Peso (&#36;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:246
 #: modules/ecommerce/custom/class-swsales-module-custom.php:248
+#: modules/ecommerce/custom/class-swsales-module-custom.php:254
 msgid "Nigerian Naira (&#8358;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:247
 #: modules/ecommerce/custom/class-swsales-module-custom.php:249
+#: modules/ecommerce/custom/class-swsales-module-custom.php:255
 msgid "New Zealand Dollar (&#36;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:248
 #: modules/ecommerce/custom/class-swsales-module-custom.php:250
+#: modules/ecommerce/custom/class-swsales-module-custom.php:256
 msgid "Norwegian Krone"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:249
 #: modules/ecommerce/custom/class-swsales-module-custom.php:251
+#: modules/ecommerce/custom/class-swsales-module-custom.php:257
 msgid "Philippine Pesos"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:250
 #: modules/ecommerce/custom/class-swsales-module-custom.php:252
+#: modules/ecommerce/custom/class-swsales-module-custom.php:258
 msgid "Polish Zloty"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:252
 #: modules/ecommerce/custom/class-swsales-module-custom.php:254
+#: modules/ecommerce/custom/class-swsales-module-custom.php:260
 msgid "Romanian Leu"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:260
 #: modules/ecommerce/custom/class-swsales-module-custom.php:262
+#: modules/ecommerce/custom/class-swsales-module-custom.php:268
 msgid "Russian Ruble (&#8381;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:268
 #: modules/ecommerce/custom/class-swsales-module-custom.php:270
+#: modules/ecommerce/custom/class-swsales-module-custom.php:276
 msgid "Singapore Dollar (&#36;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:273
 #: modules/ecommerce/custom/class-swsales-module-custom.php:275
+#: modules/ecommerce/custom/class-swsales-module-custom.php:281
 msgid "South African Rand (R)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:278
 #: modules/ecommerce/custom/class-swsales-module-custom.php:280
+#: modules/ecommerce/custom/class-swsales-module-custom.php:286
 msgid "South Korean Won"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:281
 #: modules/ecommerce/custom/class-swsales-module-custom.php:283
+#: modules/ecommerce/custom/class-swsales-module-custom.php:289
 msgid "Swedish Krona"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:282
 #: modules/ecommerce/custom/class-swsales-module-custom.php:284
+#: modules/ecommerce/custom/class-swsales-module-custom.php:290
 msgid "Swiss Franc"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:283
 #: modules/ecommerce/custom/class-swsales-module-custom.php:285
+#: modules/ecommerce/custom/class-swsales-module-custom.php:291
 msgid "Taiwan New Dollars"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:284
 #: modules/ecommerce/custom/class-swsales-module-custom.php:286
+#: modules/ecommerce/custom/class-swsales-module-custom.php:292
 msgid "Thai Baht"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:285
 #: modules/ecommerce/custom/class-swsales-module-custom.php:287
+#: modules/ecommerce/custom/class-swsales-module-custom.php:293
 msgid "Turkish Lira"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:287
 #: modules/ecommerce/custom/class-swsales-module-custom.php:289
+#: modules/ecommerce/custom/class-swsales-module-custom.php:295
 msgid "Ukrainian Hryvnia (&#8372;)"
 msgstr ""
 
 #: modules/ecommerce/custom/class-swsales-module-custom.php:295
 #: modules/ecommerce/custom/class-swsales-module-custom.php:297
+#: modules/ecommerce/custom/class-swsales-module-custom.php:303
 msgid "Vietnamese Dong"
 msgstr ""
 
@@ -1591,12 +1640,14 @@ msgstr ""
 #: modules/ecommerce/edd/class-swsales-module-edd.php:356
 #: modules/ecommerce/edd/class-swsales-module-edd.php:361
 #: modules/ecommerce/edd/class-swsales-module-edd.php:374
+#: modules/ecommerce/edd/class-swsales-module-edd.php:379
 msgid "Original price"
 msgstr ""
 
 #: modules/ecommerce/edd/class-swsales-module-edd.php:356
 #: modules/ecommerce/edd/class-swsales-module-edd.php:361
 #: modules/ecommerce/edd/class-swsales-module-edd.php:374
+#: modules/ecommerce/edd/class-swsales-module-edd.php:379
 msgid "sale price"
 msgstr ""
 
@@ -1798,12 +1849,14 @@ msgstr ""
 #. translators: %s: Edit Sitewide Sale link
 #: classes/class-swsales-landing-pages.php:165
 #: classes/class-swsales-landing-pages.php:185
+#: classes/class-swsales-landing-pages.php:187
 #, php-format
 msgid "This is a Sitewide Sale Landing Page. %s"
 msgstr ""
 
 #: classes/class-swsales-landing-pages.php:166
 #: classes/class-swsales-landing-pages.php:186
+#: classes/class-swsales-landing-pages.php:188
 msgid "Edit the Sitewide Sale"
 msgstr ""
 
@@ -1882,6 +1935,7 @@ msgstr ""
 #. Translators: %1$s: edit coupon code link, %2$s: coupon code
 #: modules/ecommerce/edd/class-swsales-module-edd.php:403
 #: modules/ecommerce/edd/class-swsales-module-edd.php:416
+#: modules/ecommerce/edd/class-swsales-module-edd.php:421
 #: modules/ecommerce/wc/class-swsales-module-wc.php:483
 #: modules/ecommerce/wc/class-swsales-module-wc.php:499
 #: modules/ecommerce/wc/class-swsales-module-wc.php:512
@@ -1894,6 +1948,7 @@ msgstr ""
 #: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:969
 #: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:975
 #: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:985
+#: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:987
 #, php-format
 msgid "Checkouts using <a href=\"%1$s\">%2$s</a>"
 msgstr ""
@@ -1909,4 +1964,8 @@ msgstr ""
 #: modules/ecommerce/pmpro/class-swsales-module-pmpro.php:613
 #: modules/ecommerce/wc/class-swsales-module-wc.php:215
 msgid "You do not have permission to edit this sitewide sale."
+msgstr ""
+
+#: templates/fancy-coupon/fancy-coupon.php:88
+msgid "USE CODE"
 msgstr ""
