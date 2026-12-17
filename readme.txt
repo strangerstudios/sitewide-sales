@@ -3,7 +3,7 @@ Contributors: strangerstudios, dlparker1005
 Tags: sales, sale, woocommerce, paid memberships pro, pmpro, black friday, cyber monday, discount
 Requires at least: 5.2
 Tested up to: 7.2
-Stable tag: 1.4.8
+Stable tag: 1.4.9
 
 Run Black Friday, Cyber Monday, or other flash sales on your WordPress-powered eCommerce or membership site.
 
@@ -22,6 +22,14 @@ This plugin offers modules for [WooCommerce](https://sitewidesales.com/modules/w
 1. Create a new `Sitewide Sale` under `Sitewide Sales` > `Add New`.
 
 == Changelog ==
+= 1.4.9 - 2026-12-17 =
+* SECURITY: Sale settings can no longer be added or edited as custom fields, and the Fancy Coupon template now escapes the coupon. #197 (@dparker1005, @kta1kri)
+* SECURITY: The report CSV export now prefixes values that a spreadsheet could run as a formula. #197 (@dparker1005)
+* BUG FIX: Fixed landing pages applying the sale's PMPro discount code before the sale starts and after it ends. #198 (@dparker1005)
+* BUG FIX: Fixed WooCommerce and EDD landing pages showing sale prices before the sale starts and after it ends. #198 (@dparker1005)
+* BUG FIX: Fixed discounts being applied for users that a sale is hidden from in some cases. #198 (@dparker1005)
+* BUG FIX: Fixed custom sales counting conversions outside of the sale's dates. #198 (@dparker1005)
+
 = 1.4.8 - 2026-12-11 =
 * SECURITY: Escaped the banner title as an HTML attribute on the edit sale screen. #192 (@dparker1005, @kta1kri)
 * SECURITY: Only administrators can now see and run the migration from the Sitewide Sales Add On for Paid Memberships Pro. #193 (@dparker1005, @kta1kri)

@@ -85,7 +85,7 @@ swsales_transmit_report_data( $csv_fh, $filename, $headers );
 /**
  * Prefix formula-like values with a single quote so spreadsheet apps don't run them as a formula.
  *
- * @since TBD
+ * @since 1.4.9
  *
  * @param mixed $value The value to write to the CSV.
  * @return mixed

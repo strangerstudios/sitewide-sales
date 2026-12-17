@@ -31,7 +31,7 @@ class SWSales_Landing_Pages {
 	 * them as custom fields instead.
 	 *
 	 * @since 1.4.8
-	 * @since TBD Now protects all keys that start with swsales_.
+	 * @since 1.4.9 Now protects all keys that start with swsales_.
 	 *
 	 * @param bool   $protected Whether the key is protected.
 	 * @param string $meta_key  The meta key.
