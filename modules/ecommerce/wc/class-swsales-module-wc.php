@@ -385,13 +385,13 @@ class SWSales_Module_WC {
 		// Check if we are on the landing page
 		$landing_page_post_id             = intval( $active_sitewide_sale->get_landing_page_post_id() );
 		$on_landing_page = false;
-		if (
+		if ( ! empty( $landing_page_post_id ) && (
 			( ! empty( $_SERVER['REQUEST_URI'] ) && intval( url_to_postid( $_SERVER['REQUEST_URI'] ) ) === $landing_page_post_id ) || // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only resolved to a post ID with url_to_postid() for a comparison.
 			( ! empty( $_SERVER['HTTP_REFERER'] ) && intval( url_to_postid( $_SERVER['HTTP_REFERER'] ) ) === $landing_page_post_id ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only resolved to a post ID with url_to_postid() for a comparison.
-		) {
+		) ) {
 			$on_landing_page = true;
 		}
-		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() );
+		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() && $active_sitewide_sale->is_running() );
 
 		// If discount code is already applied or we are on the landing page and should apply discount...
 		if ( 
@@ -467,13 +467,13 @@ class SWSales_Module_WC {
 		// Check if we are on the landing page
 		$landing_page_post_id             = intval( $active_sitewide_sale->get_landing_page_post_id() );
 		$on_landing_page = false;
-		if (
+		if ( ! empty( $landing_page_post_id ) && (
 			( ! empty( $_SERVER['REQUEST_URI'] ) && intval( url_to_postid( $_SERVER['REQUEST_URI'] ) ) === $landing_page_post_id ) || // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only resolved to a post ID with url_to_postid() for a comparison.
 			( ! empty( $_SERVER['HTTP_REFERER'] ) && intval( url_to_postid( $_SERVER['HTTP_REFERER'] ) ) === $landing_page_post_id ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only resolved to a post ID with url_to_postid() for a comparison.
-		) {
+		) ) {
 			$on_landing_page = true;
 		}
-		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() );
+		$should_apply_discount_on_landing = ( 'none' !== $active_sitewide_sale->get_automatic_discount() && $active_sitewide_sale->is_running() );
 
 		// If discount code is already applied or we are on the landing page and should apply discount, show the product on sale.
 		if ( 

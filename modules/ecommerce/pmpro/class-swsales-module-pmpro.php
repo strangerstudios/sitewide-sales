@@ -799,7 +799,7 @@ class SWSales_Module_PMPro {
 	/**
 	 * Filter the default discount code at checkout.
 	 *
-	 * If we are on a landing page, use the discount code for that sale. 
+	 * If we are on a landing page, use the discount code for that sale during the sale.
 	 */
 	public static function filter_default_discount_code( $discount_code, $level_id ) {
 		global $post, $wpdb;
@@ -808,7 +808,9 @@ class SWSales_Module_PMPro {
 		if ( ! empty( $post ) && ! empty( $post->ID ) ) {
 			// Check if this post is a landing page.
 			$sitewide_sale = classes\SWSales_Sitewide_Sale::get_sitewide_sale_for_landing_page( $post->ID );
-			if ( null !== $sitewide_sale ) {
+			// Don't require this to be the active sale, since other sales can run from their own landing pages.
+			// is_running() covers admin previews.
+			if ( null !== $sitewide_sale && ( $sitewide_sale->is_running() || ( 'sale' === $sitewide_sale->get_time_period() && ! $sitewide_sale->hide_sale() ) ) ) {
 				// If this post has a sale with a discount code set, use it.
 				$discount_code_id = $sitewide_sale->get_meta_value( 'swsales_pmpro_discount_code_id' );
 				if ( ! empty( $discount_code_id ) ) {

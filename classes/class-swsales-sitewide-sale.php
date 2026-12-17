@@ -493,6 +493,13 @@ class SWSales_Sitewide_Sale {
 	 * @return string
 	 */
 	public function hide_sale() {
+		// Keep the first result for the rest of the request. A new customer is logged in partway through checkout,
+		// and the price shouldn't change after that.
+		static $hidden_sales = array();
+		if ( isset( $hidden_sales[ $this->id ] ) ) {
+			return $hidden_sales[ $this->id ];
+		}
+
 		// Assume sale is visible to everyone.
 		$hide_sale = false;
 
@@ -514,7 +521,8 @@ class SWSales_Sitewide_Sale {
 			$hide_sale = true;
 		}
 
-		return apply_filters( 'swsales_hide', $hide_sale, $this );
+		$hidden_sales[ $this->id ] = (bool) apply_filters( 'swsales_hide', $hide_sale, $this );
+		return $hidden_sales[ $this->id ];
 	}
 
 	/**
