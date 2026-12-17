@@ -20,7 +20,7 @@ class SWSales_Landing_Pages {
 		add_filter( 'display_post_states', array( __CLASS__, 'add_display_post_states' ), 10, 2 );
 		add_filter( 'page_row_actions', array( __CLASS__, 'add_page_row_actions' ), 10, 2 );
 		add_action( 'add_meta_boxes', array( __CLASS__, 'add_edit_swsales_metabox' ) );
-		add_filter( 'is_protected_meta', array( __CLASS__, 'protect_sale_meta' ), 10, 2 );
+		add_filter( 'is_protected_meta', array( __CLASS__, 'protect_landing_page_meta' ), 10, 2 );
 	}
 
 	/**
@@ -31,13 +31,13 @@ class SWSales_Landing_Pages {
 	 * them as custom fields instead.
 	 *
 	 * @since 1.4.8
-	 * @since TBD Renamed from protect_landing_page_meta(). Now protects all keys that start with swsales_.
+	 * @since TBD Now protects all keys that start with swsales_.
 	 *
 	 * @param bool   $protected Whether the key is protected.
 	 * @param string $meta_key  The meta key.
 	 * @return bool
 	 */
-	public static function protect_sale_meta( $protected, $meta_key ) {
+	public static function protect_landing_page_meta( $protected, $meta_key ) {
 		if ( 0 === strpos( (string) $meta_key, 'swsales_' ) ) {
 			return true;
 		}
