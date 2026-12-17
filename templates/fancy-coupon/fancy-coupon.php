@@ -66,7 +66,7 @@ function swsales_banner_text_fancy_coupon( $content, $location, $active_sitewide
 		$content_after = '<div class="swsales-banner-fancy_coupon-coupon">';
 		$coupon = $active_sitewide_sale->get_coupon();
 		if ( ! empty( $coupon ) ) {
-			$content_after .= '<span class="swsales-coupon">' . $active_sitewide_sale->get_coupon() . '</span>';
+			$content_after .= '<span class="swsales-coupon">' . esc_html( $coupon ) . '</span>';
 		}
 		$content_after .= '</div>';		
 		$content = $content . $content_after;
@@ -86,7 +86,7 @@ function swsales_landing_page_content_fancy_coupon( $content, $sitewide_sale ) {
 	if ( ! empty( $coupon ) ) {
 		$content_before .= '<div class="swsales-landing-page-fancy_coupon-coupon">';
 		$content_before .= '<h3><small>' . esc_html( 'USE CODE', 'sitewide-sales' ) . '</small><br />';
-		$content_before .= $coupon;
+		$content_before .= esc_html( $coupon );
 		$content_before .= '</h3></div>';
 	}
 	$content_after = '</div>';

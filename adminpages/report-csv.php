@@ -73,7 +73,8 @@ $csvoutput = array(
 );
 
 $csvoutput = array_merge( $csvoutput, array_values( $daily_revenue ) );
-		
+$csvoutput = array_map( 'swsales_escape_csv_value', $csvoutput );
+
 fputcsv( $csv_fh, $csvoutput );
 
 //flush the buffer
@@ -81,6 +82,20 @@ wp_cache_flush();
 
 swsales_transmit_report_data( $csv_fh, $filename, $headers );
 
+/**
+ * Prefix formula-like values with a single quote so spreadsheet apps don't run them as a formula.
+ *
+ * @since TBD
+ *
+ * @param mixed $value The value to write to the CSV.
+ * @return mixed
+ */
+function swsales_escape_csv_value( $value ) {
+	if ( ! is_numeric( $value ) && preg_match( '/^[=+\-@\t\r]/', (string) $value ) ) {
+		$value = "'" . $value;
+	}
+	return $value;
+}
 
 function swsales_transmit_report_data( $csv_fh, $filename, $headers = array() ) {
 
