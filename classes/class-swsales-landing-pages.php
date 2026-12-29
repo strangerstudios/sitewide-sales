@@ -158,15 +158,26 @@ class SWSales_Landing_Pages {
 			return;
 		}
 
+		// Convert from the site's time zone to UTC so the timer is the same for all visitors.
+		$countdown_to_utc = get_gmt_from_date( $countdown_to, 'Y-m-d\TH:i:s\Z' );
+
+		// Give each timer on the page a unique ID. The first timer for a sale does not get a suffix.
+		static $timer_counts = array();
+		$timer_counts[ $sitewide_sale_id ] = isset( $timer_counts[ $sitewide_sale_id ] ) ? $timer_counts[ $sitewide_sale_id ] + 1 : 1;
+		$timer_id = 'swsales_countdown_timer-' . $sitewide_sale_id;
+		if ( $timer_counts[ $sitewide_sale_id ] > 1 ) {
+			$timer_id .= '-' . $timer_counts[ $sitewide_sale_id ];
+		}
+
 		// Our return string.
 		$r = '';
-		$r .= '<div id="swsales_countdown_timer-' . esc_attr( $sitewide_sale_id ) . '" class="swsales_countdown_timer">';
+		$r .= '<div id="' . esc_attr( $timer_id ) . '" class="swsales_countdown_timer">';
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesDays"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Days', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesHours"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Hours', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesMinutes"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Minutes', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesSeconds"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Seconds', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '</div>';
-		$r .= '<script>const deadline = "' . esc_attr( $countdown_to ) . '";initializeClock("swsales_countdown_timer-' . esc_attr( $sitewide_sale_id ) . '", deadline);</script>';
+		$r .= '<script>initializeClock(' . wp_json_encode( $timer_id ) . ', ' . wp_json_encode( $countdown_to_utc ) . ');</script>';
 
 		return $r;
 	}

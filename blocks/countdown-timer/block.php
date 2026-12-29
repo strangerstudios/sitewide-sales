@@ -72,8 +72,11 @@ function render_dynamic_block( $attributes, $content ) {
 		$inline_styles = '';
 	}
 
+	// Get the date to count down to. Defaults to the sale end date.
+	$end_on = ( isset( $attributes['end_on'] ) && 'start_date' === $attributes['end_on'] ) ? 'start_date' : 'end_date';
+
 	return sprintf(
-		'<div%1$s%2$s%3$s>' . do_shortcode( '[sitewide_sale_countdown]' ) . '</div>',
+		'<div%1$s%2$s%3$s>' . do_shortcode( '[sitewide_sale_countdown end_on="' . $end_on . '"]' ) . '</div>',
 		$countdown_timer_id,
 		$countdown_timer_class,
 		$inline_styles,

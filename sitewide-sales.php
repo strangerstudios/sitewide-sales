@@ -79,3 +79,15 @@ function swsales_load_modules() {
 	require_once SWSALES_DIR . '/modules/banner/pum/class-swsales-banner-module-pum.php';
 }
 add_action( 'init', 'Sitewide_Sales\\swsales_load_modules', 1 );
+
+/**
+ * Declare compatibility with WooCommerce High-Performance Order Storage (HPOS).
+ *
+ * @since TBD
+ */
+function swsales_declare_wc_hpos_compatibility() {
+	if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', SWSALES_BASE_FILE, true );
+	}
+}
+add_action( 'before_woocommerce_init', 'Sitewide_Sales\\swsales_declare_wc_hpos_compatibility' );
