@@ -4,7 +4,7 @@ Sitewide Sales is open source software. Contributions of all kinds are appreciat
 
 When contributing, please follow these guidelines to ensure things work as smoothly as possible.
 
-__Please Note:__ GitHub is for bug reports and contributions only. If you have a support or customization question, go to our [Customer Support Page](https://www.strangerstudios.com/wordpress-plugins/sitewide-sales/support/) instead.
+__Please Note:__ GitHub is for bug reports and contributions only. If you have a support or customization question, go to our [support page](https://sitewidesales.com/support/) instead.
 
 ## Getting Started
 

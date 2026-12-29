@@ -790,9 +790,8 @@ class SWSales_Module_EDD {
 		$total_rev = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over Easy Digital Downloads orders; EDD has no API for this query.
 			$wpdb->prepare(
 				"
-				SELECT DISTINCT SUM(p.total)
+				SELECT SUM(p.total)
 				FROM {$wpdb->prefix}edd_orders as p
-				INNER JOIN {$wpdb->prefix}edd_order_adjustments as pm ON p.id = pm.object_id
 				WHERE p.type = 'sale'
 				AND p.status = 'complete'
 				AND p.date_completed >= %s

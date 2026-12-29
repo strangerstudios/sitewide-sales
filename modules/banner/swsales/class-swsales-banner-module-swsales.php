@@ -169,7 +169,7 @@ class SWSales_Banner_Module_SWSales extends SWSales_Banner_Module {
 
 				ob_start();
 				?>
-				<div id="swsales-banner-<?php echo esc_attr( $banner_location_nicename ); ?>" class="swsales-banner" style="display: none;">
+				<div id="swsales-banner-<?php echo esc_attr( $banner_location_nicename ); ?>" class="swsales-banner"<?php echo self::get_banner_style_attribute( $active_sitewide_sale ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute markup. ?>>
 					<div class="swsales-banner-inner">
 						<?php
 						switch ( $name ) {
