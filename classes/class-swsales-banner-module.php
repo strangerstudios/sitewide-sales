@@ -66,7 +66,7 @@ abstract class SWSales_Banner_Module {
 					</div>
 				</td>
 			</tr>
-			<?
+			<?php
 		} else {
 			?>
 			<div class="swsales-banner-module-settings">
@@ -105,6 +105,47 @@ abstract class SWSales_Banner_Module {
 	}
 
 	/**
+	 * Whether the current page is being loaded in a preview, the Customizer, or a page builder.
+	 *
+	 * @since TBD
+	 *
+	 * @return bool
+	 */
+	final protected static function is_preview_or_builder() {
+		// WordPress previews and the Customizer.
+		if ( is_preview() || is_customize_preview() ) {
+			return true;
+		}
+
+		// Elementor and Divi.
+		if ( isset( $_GET['elementor-preview'] ) || ! empty( $_GET['et_fb'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only check for page builder URLs.
+			return true;
+		}
+
+		// Bricks.
+		if ( function_exists( 'bricks_is_builder' ) && bricks_is_builder() ) {
+			return true;
+		}
+
+		// Oxygen.
+		return defined( 'SHOW_CT_BUILDER' );
+	}
+
+	/**
+	 * Get the inline style attribute for the banner wrapper.
+	 *
+	 * Banners that stay closed for the session are hidden until JavaScript checks the visitor's cookie.
+	 *
+	 * @since TBD
+	 *
+	 * @param SWSales_Sitewide_Sale $sitewide_sale The sale that the banner is for.
+	 * @return string
+	 */
+	final protected static function get_banner_style_attribute( $sitewide_sale ) {
+		return 'session' === $sitewide_sale->get_banner_close_behavior() ? ' style="display: none;"' : '';
+	}
+
+	/**
 	 * Whether the banner for the given sitewide sale should be shown.
 	 *
 	 * @param SWSales_Sitewide_Sale $sitewide_sale The sitewide sale to check.
@@ -112,6 +153,11 @@ abstract class SWSales_Banner_Module {
 	 * @return bool
 	 */
 	final protected static function banner_should_be_shown( $sitewide_sale ) {
+		// Don't show banners in previews or page builders.
+		if ( self::is_preview_or_builder() ) {
+			return false;
+		}
+
 		// Check if the sale is active and running.
 		if ( ! $sitewide_sale->is_running() ) {
 			return false;

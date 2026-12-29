@@ -155,7 +155,7 @@ class SWSales_Banner_Module_Blocks extends SWSales_Banner_Module {
 
 				ob_start();
 				?>
-				<div id="swsales-banner-block-<?php echo esc_attr( $banner_location_nicename ); ?>" class="swsales-banner swsales-banner-block" style="display: none;">
+				<div id="swsales-banner-block-<?php echo esc_attr( $banner_location_nicename ); ?>" class="swsales-banner swsales-banner-block"<?php echo self::get_banner_style_attribute( $active_sitewide_sale ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute markup. ?>>
 					<?php
 						switch ( $name ) {
 							case 'show_top_banner':
