@@ -538,6 +538,7 @@ class SWSales_Module_WC {
 				'status'        => 'status',
 				'date'          => 'date_created_gmt',
 				'date_is_gmt'   => true,
+				'date_group'    => 'LEFT(o.date_created_gmt, 16)', // By minute, so orders can be converted to the site's time zone.
 				'total'         => 'o.total_amount',
 				'total_join'    => '',
 				'meta_table'    => "{$wpdb->prefix}wc_orders_meta",
@@ -553,6 +554,7 @@ class SWSales_Module_WC {
 			'status'        => 'post_status',
 			'date'          => 'post_date',
 			'date_is_gmt'   => false,
+			'date_group'    => 'LEFT(o.post_date, 10)', // By day.
 			'total'         => 'total_meta.meta_value',
 			'total_join'    => "INNER JOIN {$wpdb->postmeta} as total_meta ON o.ID = total_meta.post_id AND total_meta.meta_key = '_order_total'",
 			'meta_table'    => $wpdb->postmeta,
@@ -668,7 +670,7 @@ class SWSales_Module_WC {
 		$query_data = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over WooCommerce orders; WooCommerce has no API for this query.
 			$wpdb->prepare(
 				"
-				SELECT o.{$order_query['date']} as date, SUM({$order_query['total']}) as value
+				SELECT {$order_query['date_group']} as date, SUM({$order_query['total']}) as value
 				FROM {$order_query['table']} as o
 				INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON o.ID = wcoi.order_id
 				{$order_query['total_join']}
@@ -678,7 +680,7 @@ class SWSales_Module_WC {
 				AND o.{$order_query['date']} <= %s
 				AND upper(wcoi.order_item_name) = upper(%s)
 				AND wcoi.order_item_type = 'coupon'
-				GROUP BY o.{$order_query['date']}
+				GROUP BY {$order_query['date_group']}
 				",
 				$order_query['start_date'],
 				$order_query['end_date'],
@@ -687,7 +689,7 @@ class SWSales_Module_WC {
 		);
 		foreach ( $query_data as $revenue_obj ) {
 			// Get the day of the order in the site's time zone.
-			$order_day = $order_query['date_is_gmt'] ? get_date_from_gmt( $revenue_obj->date, 'Y-m-d' ) : substr( $revenue_obj->date, 0, 10 );
+			$order_day = $order_query['date_is_gmt'] ? get_date_from_gmt( $revenue_obj->date, 'Y-m-d' ) : $revenue_obj->date;
 			if ( array_key_exists( $order_day, $daily_revenue_chart_data ) ) {
 				$daily_revenue_chart_data[ $order_day ] += floatval( $revenue_obj->value );
 			}
