@@ -94,26 +94,6 @@ function swsales_coupon( $sitewide_sale = null ) {
 }
 
 /**
- * Set a cron event if there's no cron available. Wrapper for wp_schedule_event.
- * 
- * @param string $timestamp When to next run the event
- * @param string $recurrence the frequency of the cron job.
- * @param string $hook Action hook of the event.
- * @param array $args Arguments for hook callback.
- * 
- * Ref: https://developer.wordpress.org/reference/functions/wp_schedule_event/
- */
-function swsales_maybe_schedule_event( $timestamp, $recurrence, $hook, $args = array() ) {
-	$next = wp_next_scheduled( $hooks, $args );
-
-	if ( empty( $next ) ) {
-		return wp_schedule_event( $timestamp, $recurrence, $hook, $args );
-	} else {
-		return false;
-	}
-}
-
-/**
  * Check if certain plugins or themes are installed and activated
  * and if found dynamically load the relevant /includes/compatibility/ files.
  */

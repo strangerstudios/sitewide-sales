@@ -1,0 +1,36 @@
+name: Attach update files to release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build and attach (e.g. 1.5)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+      - name: Build sitewide-sales.zip and sitewide-sales.json
+        run: |
+          # export-ignore rules in .gitattributes keep dev files out; the prefix gives WordPress the folder name it expects.
+          git archive --format=zip --prefix=sitewide-sales/ -o sitewide-sales.zip "refs/tags/$TAG"
+          unzip -l sitewide-sales.zip | grep -q ' sitewide-sales/sitewide-sales.php$'
+          php .github/release-json.php . "$TAG" > sitewide-sales.json
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The ZIP goes first so the JSON never points to a missing file.
+          gh release upload "$TAG" sitewide-sales.zip --clobber
+          gh release upload "$TAG" sitewide-sales.json --clobber

@@ -1,9 +1,10 @@
 === Sitewide Sales ===
 Contributors: strangerstudios, dlparker1005
 Tags: sales, sale, woocommerce, paid memberships pro, pmpro, black friday, cyber monday, discount
-Requires at least: 5.2
+Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 1.4.9
+Requires PHP: 7.4
+Stable tag: 1.5
 
 Run Black Friday, Cyber Monday, or other flash sales on your WordPress-powered eCommerce or membership site.
 
@@ -22,6 +23,18 @@ This plugin offers modules for [WooCommerce](https://sitewidesales.com/modules/w
 1. Create a new `Sitewide Sale` under `Sitewide Sales` > `Add New`.
 
 == Changelog ==
+= 1.5 - TBD =
+* FEATURE: Sitewide Sales is now free for everyone. Updates come from GitHub, with no key or account needed.
+* ENHANCEMENT: Added support for WooCommerce High-Performance Order Storage (HPOS) in sale reports. #203 (@kimcoleman)
+* ENHANCEMENT: Banners set to "Close Until Refresh" now show right away, so the page no longer shifts as it loads. #204 (@kimcoleman)
+* ENHANCEMENT: Now requires WordPress 5.8 and PHP 7.4 or higher.
+* BUG FIX: The Countdown Timer block now follows its "Timer Ends On" setting. #203 (@kimcoleman)
+* BUG FIX: The countdown timer now shows the same time remaining to visitors in every time zone. #203 (@kimcoleman)
+* BUG FIX: Fixed a conflict when a page has more than one countdown timer for the same sale. #204 (@kimcoleman)
+* BUG FIX: Banners no longer show in previews, the Customizer, or page builders. #204 (@kimcoleman)
+* BUG FIX: Fixed total revenue in Easy Digital Downloads sale reports. #204 (@kimcoleman)
+* BUG FIX: Fixed banner settings not showing on servers with PHP short tags turned off. #204 (@kimcoleman)
+
 = 1.4.9 - 2026-12-17 =
 * SECURITY: Sale settings can no longer be added or edited as custom fields, and the Fancy Coupon template now escapes the coupon. #197 (@dparker1005, @kta1kri)
 * SECURITY: The report CSV export now prefixes values that a spreadsheet could run as a formula. #197 (@dparker1005)

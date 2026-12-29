@@ -5,8 +5,10 @@
  * Description: Run Black Friday, Cyber Monday, or other flash sales on your WordPress-powered eCommerce or membership site.
  * Author: Stranger Studios
  * Author URI: https://www.strangerstudios.com
- * Version: 1.4.9
- * Plugin URI:
+ * Version: 1.5
+ * Requires at least: 5.8
+ * Requires PHP: 7.4
+ * Update URI: https://github.com/strangerstudios/sitewide-sales
  * License: GNU GPLv2+
  * Text Domain: sitewide-sales
  *
@@ -16,7 +18,7 @@ namespace Sitewide_Sales;
 
 defined( 'ABSPATH' ) || die( 'File cannot be accessed directly' );
 
-define( 'SWSALES_VERSION', '1.4.9' );
+define( 'SWSALES_VERSION', '1.5' );
 define( 'SWSALES_BASE_FILE', __FILE__ );
 define( 'SWSALES_DIR', dirname( __FILE__ ) );
 define( 'SWSALES_BASENAME', plugin_basename( __FILE__ ) );
@@ -56,15 +58,12 @@ classes\SWSales_Page_Template::init();
 // Add a general About admin page.
 classes\SWSales_About::init();
 
-// Add a license admin page.
-classes\SWSales_License::init();
-
 // Helper functions
 require_once ( SWSALES_DIR . '/blocks/blocks.php' );
 require_once ( SWSALES_DIR . '/includes/admin.php' );
 require_once ( SWSALES_DIR . '/includes/functions.php' );
 require_once ( SWSALES_DIR . '/includes/localization.php' );
-require_once ( SWSALES_DIR . '/includes/license.php' );
+require_once ( SWSALES_DIR . '/includes/updates.php' );
 
 // Load Ecommerce Modules
 function swsales_load_modules() {

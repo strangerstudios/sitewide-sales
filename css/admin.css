@@ -119,36 +119,6 @@ body[class*="post-type-sitewide_sale"] .wrap {
 	padding: 6px 12px;
 }
 
-.sitewide_sales_banner a.swsales_license_tag {
-	font-weight: bold;
-	text-decoration: none;
-}
-
-.sitewide_sales_banner a.swsales_license_tag:before {
-	display: inline-block;
-	font: 400 20px/1 dashicons;
-	left: 0;
-	position: relative;
-	text-decoration: none;
-	vertical-align: middle;
-}
-
-.sitewide_sales_banner a.swsales_license_tag-valid {
-	color: var(--sws-color-green);
-}
-
-.sitewide_sales_banner a.swsales_license_tag-valid:before {
-	content: "\f147";
-}
-
-.sitewide_sales_banner a.swsales_license_tag-invalid {
-	color: var(--sws-color-red);
-}
-
-.sitewide_sales_banner a.swsales_license_tag-invalid:before {
-	content: "\f335";
-}
-
 .sitewide_sales_banner .sitewide_sales_meta a {
 	display: inline-block;
 	margin: 0 0 0 10px;
@@ -197,30 +167,6 @@ body[class*="post-type-sitewide_sale"] .wrap {
 .sitewide_sales_banner .sitewide_sales_meta a {
 	display: inline-block;
 	margin: 0 0 0 10px;
-}
-.sitewide_sales_banner .sitewide_sales_meta a.swsales_license_tag {
-	font-weight: bold;
-	text-decoration: none;
-}
-.sitewide_sales_banner .sitewide_sales_meta a.swsales_license_tag:before {
-	display: inline-block;
-	font: 400 20px/1 dashicons;
-	left: 0;
-	position: relative;
-	text-decoration: none;
-	vertical-align: middle;
-}
-.sitewide_sales_banner .sitewide_sales_meta a.swsales_license_tag-valid {
-	color: rgb( 70, 180, 80 );
-}
-.sitewide_sales_banner .sitewide_sales_meta a.swsales_license_tag-valid:before {
-	content: "\f147";
-}
-.sitewide_sales_banner .sitewide_sales_meta a.swsales_license_tag-invalid {
-	color: #AAA;
-}
-.sitewide_sales_banner .sitewide_sales_meta a.swsales_license_tag-invalid:before {
-	content: "\f335";
 }
 */
 .sitewide_sales_admin .sitewide_sales_icon {
@@ -591,29 +537,6 @@ body[class*="post-type-sitewide_sale"] .wrap {
 .sitewide_sale_page_sitewide_sales_about .swsales-wrap ul {
 	line-height: 1.5;
 	font-size: 16px;
-}
-
-/* License Page CSS */
-.sitewide_sale_page_sitewide_sales_license h2 {
-	text-align: left;
-}
-
-.sitewide_sale_page_sitewide_sales_license hr {
-	margin: var(--sws-spacing-medium) 0;
-}
-
-.sitewide_sale_page_sitewide_sales_license table.form-table {
-	margin: var(--sws-spacing-medium) 0;
-
-}
-.sitewide_sale_page_sitewide_sales_license #swsales-settings-key-box td {
-	padding: 0;
-}
-
-.sitewide_sale_page_sitewide_sales_license img.swsales_icon{
-	height: auto;
-	margin: 0 0 var(--sws-spacing-medium) var(--sws-spacing-medium);
-	width: 250px;
 }
 
 @media screen and (max-width: 782px) {
