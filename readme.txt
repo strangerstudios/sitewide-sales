@@ -29,6 +29,7 @@ This plugin offers modules for [WooCommerce](https://sitewidesales.com/modules/w
 * ENHANCEMENT: Banners set to "Close Until Refresh" now show right away, so the page no longer shifts as it loads. #204 (@kimcoleman)
 * ENHANCEMENT: Now requires WordPress 5.8 and PHP 7.4 or higher.
 * BUG FIX: The Countdown Timer block now follows its "Timer Ends On" setting. #203 (@kimcoleman)
+* BUG FIX: Countdown timers now work before a sale starts. They used to stay blank until the sale was running.
 * BUG FIX: The countdown timer now shows the same time remaining to visitors in every time zone. #203 (@kimcoleman)
 * BUG FIX: Fixed a conflict when a page has more than one countdown timer for the same sale. #204 (@kimcoleman)
 * BUG FIX: Banners no longer show in previews, the Customizer, or page builders. #204 (@kimcoleman)

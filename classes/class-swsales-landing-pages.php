@@ -169,15 +169,17 @@ class SWSales_Landing_Pages {
 			$timer_id .= '-' . $timer_counts[ $sitewide_sale_id ];
 		}
 
+		// Load the script here so that timers also work when no sale is running.
+		wp_enqueue_script( 'swsales_countdown', plugins_url( 'js/swsales-countdown.js', SWSALES_BASENAME ), array(), SWSALES_VERSION, true );
+
 		// Our return string.
 		$r = '';
-		$r .= '<div id="' . esc_attr( $timer_id ) . '" class="swsales_countdown_timer">';
+		$r .= '<div id="' . esc_attr( $timer_id ) . '" class="swsales_countdown_timer" data-countdown-to="' . esc_attr( $countdown_to_utc ) . '">';
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesDays"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Days', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesHours"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Hours', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesMinutes"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Minutes', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesSeconds"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Seconds', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '</div>';
-		$r .= '<script>initializeClock(' . wp_json_encode( $timer_id ) . ', ' . wp_json_encode( $countdown_to_utc ) . ');</script>';
 
 		return $r;
 	}
