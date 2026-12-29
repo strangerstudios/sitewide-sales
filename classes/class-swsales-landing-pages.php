@@ -158,6 +158,9 @@ class SWSales_Landing_Pages {
 			return;
 		}
 
+		// Convert from the site's time zone to UTC so the timer is the same for all visitors.
+		$countdown_to_utc = get_gmt_from_date( $countdown_to, 'Y-m-d\TH:i:s\Z' );
+
 		// Our return string.
 		$r = '';
 		$r .= '<div id="swsales_countdown_timer-' . esc_attr( $sitewide_sale_id ) . '" class="swsales_countdown_timer">';
@@ -166,7 +169,7 @@ class SWSales_Landing_Pages {
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesMinutes"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Minutes', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '<div class="swsales_countdown_timer_element"><div class="swsales_countdown_timer_inner"><span class="swsalesSeconds"></span><div class="swsales_countdown_timer_period">' . esc_html__( 'Seconds', 'sitewide-sales' ) . '</div></div></div>';
 		$r .= '</div>';
-		$r .= '<script>const deadline = "' . esc_attr( $countdown_to ) . '";initializeClock("swsales_countdown_timer-' . esc_attr( $sitewide_sale_id ) . '", deadline);</script>';
+		$r .= '<script>const deadline = "' . esc_attr( $countdown_to_utc ) . '";initializeClock("swsales_countdown_timer-' . esc_attr( $sitewide_sale_id ) . '", deadline);</script>';
 
 		return $r;
 	}

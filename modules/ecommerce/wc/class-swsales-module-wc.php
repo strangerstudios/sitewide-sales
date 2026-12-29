@@ -516,6 +516,53 @@ class SWSales_Module_WC {
 	}
 
 	/**
+	 * Get the table, columns, and dates to use when querying WooCommerce orders for a report.
+	 *
+	 * Supports both High-Performance Order Storage (HPOS) and orders stored as posts.
+	 * All values except for the dates are safe to use directly in a query.
+	 *
+	 * @since TBD
+	 *
+	 * @param string $start_date Start of the period in the site's time zone, as Y-m-d H:i:s.
+	 * @param string $end_date   End of the period in the site's time zone, as Y-m-d H:i:s.
+	 * @return array
+	 */
+	private static function get_order_query_parts( $start_date, $end_date ) {
+		global $wpdb;
+
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled() ) {
+			// HPOS stores order dates in UTC.
+			return array(
+				'table'         => "{$wpdb->prefix}wc_orders",
+				'type'          => 'type',
+				'status'        => 'status',
+				'date'          => 'date_created_gmt',
+				'date_is_gmt'   => true,
+				'total'         => 'o.total_amount',
+				'total_join'    => '',
+				'meta_table'    => "{$wpdb->prefix}wc_orders_meta",
+				'meta_order_id' => 'order_id',
+				'start_date'    => get_gmt_from_date( $start_date ),
+				'end_date'      => get_gmt_from_date( $end_date ),
+			);
+		}
+
+		return array(
+			'table'         => $wpdb->posts,
+			'type'          => 'post_type',
+			'status'        => 'post_status',
+			'date'          => 'post_date',
+			'date_is_gmt'   => false,
+			'total'         => 'total_meta.meta_value',
+			'total_join'    => "INNER JOIN {$wpdb->postmeta} as total_meta ON o.ID = total_meta.post_id AND total_meta.meta_key = '_order_total'",
+			'meta_table'    => $wpdb->postmeta,
+			'meta_order_id' => 'post_id',
+			'start_date'    => $start_date,
+			'end_date'      => $end_date,
+		);
+	}
+
+	/**
 	 * Set WC module checkout conversions for Sitewide Sale report.
 	 *
 	 * @param string               $cur_conversions set by filter.
@@ -533,21 +580,22 @@ class SWSales_Module_WC {
 
 		$sale_start_date = $sitewide_sale->get_start_date('Y-m-d H:i:s');
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
+		$order_query = self::get_order_query_parts( $sale_start_date, $sale_end_date );
 		$conversion_count = $wpdb->get_var(
 			$wpdb->prepare(
 				"
 				SELECT COUNT(*)
-				FROM {$wpdb->prefix}posts as p
-				INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON p.ID = wcoi.order_id
-				WHERE p.post_type = 'shop_order'
-				AND p.post_status IN ('wc-processing','wc-completed')
-				AND p.post_date >= %s
-				AND p.post_date <= %s
+				FROM {$order_query['table']} as o
+				INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON o.ID = wcoi.order_id
+				WHERE o.{$order_query['type']} = 'shop_order'
+				AND o.{$order_query['status']} IN ('wc-processing','wc-completed')
+				AND o.{$order_query['date']} >= %s
+				AND o.{$order_query['date']} <= %s
 				AND upper(wcoi.order_item_name) = upper(%s)
 				AND wcoi.order_item_type = 'coupon'
 				",
-				$sale_start_date,
-				$sale_end_date,
+				$order_query['start_date'],
+				$order_query['end_date'],
 				$coupon_code
 			)
 		);
@@ -576,23 +624,23 @@ class SWSales_Module_WC {
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
 		$coupon_id   = $sitewide_sale->get_meta_value( 'swsales_wc_coupon_id', null );
 		$coupon_code = wc_get_coupon_code_by_id( $coupon_id );
+		$order_query = self::get_order_query_parts( $sale_start_date, $sale_end_date );
 		$sale_revenue = $wpdb->get_var(
 			$wpdb->prepare(
 				"
-				SELECT DISTINCT SUM(pm.meta_value)
-				FROM {$wpdb->prefix}posts as p
-				INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON p.ID = wcoi.order_id
-				INNER JOIN {$wpdb->prefix}postmeta as pm ON p.ID = pm.post_id
-				WHERE p.post_type = 'shop_order'
-				AND p.post_status IN ('wc-processing','wc-completed')
-				AND p.post_date >= %s
-				AND p.post_date <= %s
+				SELECT SUM({$order_query['total']})
+				FROM {$order_query['table']} as o
+				INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON o.ID = wcoi.order_id
+				{$order_query['total_join']}
+				WHERE o.{$order_query['type']} = 'shop_order'
+				AND o.{$order_query['status']} IN ('wc-processing','wc-completed')
+				AND o.{$order_query['date']} >= %s
+				AND o.{$order_query['date']} <= %s
 				AND upper(wcoi.order_item_name) = upper(%s)
 				AND wcoi.order_item_type = 'coupon'
-				AND pm.meta_key = '_order_total'
 				",
-				$sale_start_date,
-				$sale_end_date,
+				$order_query['start_date'],
+				$order_query['end_date'],
 				$coupon_code
 			)
 		);
@@ -613,36 +661,35 @@ class SWSales_Module_WC {
 		global $wpdb;
 		$coupon_id   = $sitewide_sale->get_meta_value( 'swsales_wc_coupon_id', null );
 		$coupon_code = wc_get_coupon_code_by_id( $coupon_id );
-		// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder -- prepare() strips the quotes around '%s'; the first one receives the literal '%Y-%m-%d' DATE_FORMAT pattern.
+		$order_query = self::get_order_query_parts(
+			$sitewide_sale->get_start_date( 'Y-m-d' ) . ' 00:00:00',
+			$sitewide_sale->get_end_date( 'Y-m-d' ) . ' 23:59:59'
+		);
 		$query_data = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over WooCommerce orders; WooCommerce has no API for this query.
 			$wpdb->prepare(
 				"
-				SELECT DATE_FORMAT(p.post_date, '%s') as date, SUM(pm.meta_value) as value
-					FROM {$wpdb->prefix}posts as p
-				INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi
-					ON p.ID = wcoi.order_id
-				INNER JOIN {$wpdb->prefix}postmeta as pm
-					ON p.ID = pm.post_id
-				WHERE p.post_type = 'shop_order'
-					AND p.post_status IN ('wc-processing','wc-completed')
-					AND p.post_date >= %s
-					AND p.post_date <= %s
-					AND upper(wcoi.order_item_name) = upper('%s')
-					AND wcoi.order_item_type = 'coupon'
-					AND pm.meta_key = '_order_total'
-				GROUP BY date
-				ORDER BY date
+				SELECT o.{$order_query['date']} as date, SUM({$order_query['total']}) as value
+				FROM {$order_query['table']} as o
+				INNER JOIN {$wpdb->prefix}woocommerce_order_items as wcoi ON o.ID = wcoi.order_id
+				{$order_query['total_join']}
+				WHERE o.{$order_query['type']} = 'shop_order'
+				AND o.{$order_query['status']} IN ('wc-processing','wc-completed')
+				AND o.{$order_query['date']} >= %s
+				AND o.{$order_query['date']} <= %s
+				AND upper(wcoi.order_item_name) = upper(%s)
+				AND wcoi.order_item_type = 'coupon'
+				GROUP BY o.{$order_query['date']}
 				",
-				'%Y-%m-%d', // To prevent these from being seen as placeholders.
-				$sitewide_sale->get_start_date( 'Y-m-d' ) . ' 00:00:00',
-				$sitewide_sale->get_end_date( 'Y-m-d' ) . ' 23:59:59',
+				$order_query['start_date'],
+				$order_query['end_date'],
 				$coupon_code
 			)
 		);
-		// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder
-		foreach ( $query_data as $daily_revenue_obj ) {
-			if ( array_key_exists( $daily_revenue_obj->date, $daily_revenue_chart_data ) ) {
-				$daily_revenue_chart_data[$daily_revenue_obj->date] = floatval( $daily_revenue_obj->value );
+		foreach ( $query_data as $revenue_obj ) {
+			// Get the day of the order in the site's time zone.
+			$order_day = $order_query['date_is_gmt'] ? get_date_from_gmt( $revenue_obj->date, 'Y-m-d' ) : substr( $revenue_obj->date, 0, 10 );
+			if ( array_key_exists( $order_day, $daily_revenue_chart_data ) ) {
+				$daily_revenue_chart_data[ $order_day ] += floatval( $revenue_obj->value );
 			}
 		}
 		return $daily_revenue_chart_data;
@@ -705,32 +752,27 @@ class SWSales_Module_WC {
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
 		if ( class_exists( 'WC_Subscriptions' ) ) {
 			// WC Subscrtions enabled, see if there are any renewals in the period.
-			// phpcs:disable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder -- prepare() strips the quotes around '%s'.
+			$order_query = self::get_order_query_parts( $sale_start_date, $sale_end_date );
 			$renewal_revenue = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over WooCommerce orders; WooCommerce has no API for this query.
 				$wpdb->prepare(
-					"SELECT SUM(order_total_meta.meta_value)
-						FROM {$wpdb->postmeta} as order_total_meta
-						RIGHT JOIN
-						(
-							SELECT DISTINCT wcorder.ID
-							FROM {$wpdb->posts} AS wcorder
-							INNER JOIN {$wpdb->postmeta} AS meta__subscription_renewal
-								ON (
-									wcorder.id = meta__subscription_renewal.post_id
-									AND
-									meta__subscription_renewal.meta_key = '_subscription_renewal'
-								)
-							WHERE wcorder.post_type IN ( 'shop_order' )
-								AND wcorder.post_status IN ( 'wc-completed', 'wc-processing', 'wc-on-hold', 'wc-refunded' )
-								AND wcorder.post_date >= '%s'
-								AND wcorder.post_date < '%s'
-						) AS orders ON orders.ID = order_total_meta.post_id
-						WHERE order_total_meta.meta_key = '_order_total'",
-					$sale_start_date,
-					$sale_end_date
+					"
+					SELECT SUM({$order_query['total']})
+					FROM {$order_query['table']} as o
+					{$order_query['total_join']}
+					WHERE o.{$order_query['type']} = 'shop_order'
+					AND o.{$order_query['status']} IN ( 'wc-completed', 'wc-processing', 'wc-on-hold', 'wc-refunded' )
+					AND o.{$order_query['date']} >= %s
+					AND o.{$order_query['date']} < %s
+					AND o.ID IN (
+						SELECT renewal_meta.{$order_query['meta_order_id']}
+						FROM {$order_query['meta_table']} as renewal_meta
+						WHERE renewal_meta.meta_key = '_subscription_renewal'
+					)
+					",
+					$order_query['start_date'],
+					$order_query['end_date']
 				)
 			);
-			// phpcs:enable WordPress.DB.PreparedSQLPlaceholders.QuotedSimplePlaceholder
 		}
 		return $format_price ? wp_strip_all_tags( wc_price( $renewal_revenue ) ) : $renewal_revenue;
 	}
@@ -752,20 +794,20 @@ class SWSales_Module_WC {
 		global $wpdb;
 		$sale_start_date = $sitewide_sale->get_start_date('Y-m-d H:i:s');
 		$sale_end_date = $sitewide_sale->get_end_date('Y-m-d H:i:s');
+		$order_query = self::get_order_query_parts( $sale_start_date, $sale_end_date );
 		$total_rev = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Report aggregate over WooCommerce orders; WooCommerce has no API for this query.
 			$wpdb->prepare(
 				"
-				SELECT DISTINCT SUM(pm.meta_value)
-				FROM {$wpdb->prefix}posts as p
-				INNER JOIN {$wpdb->prefix}postmeta as pm ON p.ID = pm.post_id
-				WHERE p.post_type = 'shop_order'
-				AND p.post_status IN ('wc-processing','wc-completed')
-				AND p.post_date >= %s
-				AND p.post_date <= %s
-				AND pm.meta_key = '_order_total'
+				SELECT SUM({$order_query['total']})
+				FROM {$order_query['table']} as o
+				{$order_query['total_join']}
+				WHERE o.{$order_query['type']} = 'shop_order'
+				AND o.{$order_query['status']} IN ('wc-processing','wc-completed')
+				AND o.{$order_query['date']} >= %s
+				AND o.{$order_query['date']} <= %s
 				",
-				$sale_start_date,
-				$sale_end_date
+				$order_query['start_date'],
+				$order_query['end_date']
 			)
 		);
 
